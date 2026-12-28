@@ -1,0 +1,32 @@
+/* Self-contained, original prism foil with two independent pieces at the tear line. */
+.tp-rig{position:absolute;inset:0;isolation:isolate;display:grid;place-items:center;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tp-pack{position:relative;width:min(77vw,45vh,340px);width:min(78cqi,51cqb,368px);aspect-ratio:320/548;perspective:850px;filter:drop-shadow(0 16px 22px #04051e99)}
+.tp-body,.tp-lid,.tp-foil,.tp-shine,.tp-art,.tp-light{position:absolute;inset:0;pointer-events:none}
+.tp-light{background:radial-gradient(ellipse 50% 34% at 50% 34%,#fff 4%,#fff2c9 20%,#ffa3ef9e 48%,transparent 100%);opacity:0;transform:scale(1.2)}
+.tp-body{overflow:hidden;background:#231453;border-radius:0 0 3px 3px}
+.tp-art{width:100%;height:100%}
+.tp-body:before,.tp-foil:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#020537ab,transparent 1.1%,#b9fdff88 2%,transparent 3%,#0b004b47 5.6%,transparent 9%,#a2cbff42 18%,transparent 25%,#23074c22 43%,transparent 64%,#ffb7f221 80%,transparent 86%,#15125577 94%,#ffbcfc5c 96%,#ffa0e379 98%,#120627b0);box-shadow:inset 1px 0 #bdfcfc99,inset -1px 0 #ffccf688}
+.tp-shine{z-index:2;overflow:hidden;mix-blend-mode:screen}
+.tp-shine:before{content:"";position:absolute;inset:-25% -75%;background:linear-gradient(114deg,transparent 38%,#65fff526 41%,#fff4bd42 45%,#ffb8fc19 49%,transparent 53%,#aeccff22 57%,transparent 60%);animation:tp-scan 5s ease-in-out infinite}
+@keyframes tp-scan{0%,16%{transform:translateX(-56%)}78%,100%{transform:translateX(58%)}}
+.tp-lid{bottom:auto;height:12.5%;transform-origin:right bottom}
+.tp-foil{background:linear-gradient(90deg,#3c5fb4,#7ac9ed 8%,#302e90 31%,#1c1d62 44%,#3e208a 63%,#ee8acc 95%,#612979)}
+.tp-ridge{position:absolute;inset:auto 0 0;height:8.1%;background:linear-gradient(0deg,#110d39d9,transparent 12%,#eaeeff44 30%,#10154644 60%,#150a38a8 66%,#ecffff7d 68%,transparent 74%,#1d1c4877 80%,#a3edff9e 85%,#1a11356e 90%,#affffa84 98%),repeating-linear-gradient(90deg,#06154684 0%,#0c165e42 .44%,#fff8 .87%,#e7f9ff2e 1.23%,#16246e88 1.58%),linear-gradient(90deg,#8ff3ff,#649be3 8%,#877bd5 24%,#5bb6e4 40%,#6e74b9 50%,#ef90d8 76%,#ba60cb 86%,#ffd9e9);box-shadow:0 -2px 4px #10083388}
+.tp-foil .tp-ridge{height:65%;top:0;transform:scaleY(-1)}
+.tp-cue,.tp-trail,.tp-point{position:absolute;top:12.2%;left:0;right:0;height:2px;pointer-events:none}
+.tp-cue{left:-5%;right:-5%;background:repeating-linear-gradient(90deg,#fcfaff 0 3%,transparent 3% 5%);filter:drop-shadow(0 0 2px #02f6fe) drop-shadow(0 0 5px #47e9ff);transition:opacity .12s ease}
+.tp-cue i{position:absolute;left:-2%;top:50%;width:12px;height:12px;border:solid white;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(-45deg)}
+.tp-cue i+i{left:102%;transform:translate(-50%,-50%) rotate(135deg)}
+.tp-cue:after,.tp-point{content:"";position:absolute;width:20%;height:4px;border-radius:100%;background:linear-gradient(90deg,transparent,white,transparent);box-shadow:0 0 15px #89ffff}
+.tp-cue:after{top:-1px;animation:tp-swipe 1.75s ease-in-out infinite alternate}
+@keyframes tp-swipe{0%,9%{transform:translateX(0)}91%,100%{transform:translateX(400%)}}
+.tp-trail{height:3px;opacity:0;background:#ffffc6;box-shadow:0 0 6px 3px #f2de8f}
+.tp-point{top:12.2%;left:var(--cut);transform:translate(-50%,-40%);opacity:0;filter:drop-shadow(0 0 10px #fff3a2)}
+.tp-point:before{content:"";position:absolute;left:36%;top:50%;width:28%;aspect-ratio:1;transform:translateY(-50%) rotate(45deg);background:white;box-shadow:0 0 10px #ffbf77}
+.tp-cutting .tp-cue,.tp-open .tp-trail,.tp-open .tp-point{opacity:0}
+.tp-cutting:not(.tp-open) .tp-trail,.tp-cutting:not(.tp-open) .tp-point{opacity:1}
+.tp-chip{pointer-events:none;position:absolute;top:12.2%;width:4px;height:7px;border-radius:1px}
+.tp-hit{position:absolute;inset:-6% -12% 66%;touch-action:none;cursor:ew-resize}
+.tp-open .tp-light{animation:tp-flare .6s ease-in-out both}
+@keyframes tp-flare{0%{opacity:0;transform:scale(.8)}38%{opacity:1}100%{opacity:0;transform:scale(2.3)}}
+@media(prefers-reduced-motion:reduce){.tp-open .tp-light,.tp-cue:after,.tp-shine:before{animation:none}.tp-open .tp-lid{visibility:hidden}}

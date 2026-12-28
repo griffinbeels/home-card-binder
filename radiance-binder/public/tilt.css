@@ -1,0 +1,62 @@
+/* The original image stays in the document at native clarity. Only the light layer moves. */
+.previewArea.tiltStage{overflow:visible;max-height:none}
+.bigCard.tiltControl,.bigCard.tiltControl.turn{--print-height:66vh;--print-height:66dvh;position:relative;display:block;aspect-ratio:var(--print-ratio);width: min(100%,calc(var(--print-height) * var(--print-ratio)));height:auto;margin-inline:auto;cursor:grab;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button.tiltControl:active:not(:disabled){transform:none;filter:none;cursor:grabbing}
+.tiltPlane{display:block;position:absolute;inset:0;isolation:isolate;overflow:hidden;border-radius:4.6%/3.3%;pointer-events:none}
+.wide .tiltPlane{border-radius:3.3%/4.6%}
+.bigCard.tiltControl .tiltPlane img,.tiltPlane canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;object-fit:fill;border-radius:0}
+.bigCard.tiltControl.turn .tiltPlane img{width:71.6%;height:auto;right:auto;bottom:auto;margin:0;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
+.tiltPlane canvas{mix-blend-mode:screen}
+.zoomed .previewArea.tiltStage{overflow:auto;max-height:66vh;max-height:66dvh}
+.zoomed .bigCard.tiltControl{width:180%;max-width:180%;cursor:zoom-out;touch-action:auto}
+.zoomed .tiltPlane{transform:none!important;box-shadow:none!important}
+.zoomed .tiltPlane canvas{display:none}
+@media(max-width:700px){
+  .bigCard.tiltControl,.bigCard.tiltControl.turn{--print-height:min(44vh,470px);--print-height:min(44dvh,470px)}
+}
+.finishLabel{font-weight:620;font-size:.95rem;margin-bottom:6px}
+#fullView{margin-left:auto;min-width:46px;min-height:46px;padding:0 13px;background:#eeedff;color:var(--accent)}
+#fullView .icon{width:20px;height:20px}
+@media(max-width:360px){#fullView{padding:0 8px}.sheetTop h2{font-size:1.15rem}}
+@media(max-width:400px){.large #fullView span{display:none}}
+
+/* A separate, read-only light table keeps finish experiments out of the collection. */
+dialog.previewSheet.fullCard{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;background:#0d0b24;color:white;border-radius:0}
+.fullCard .sheetTop{padding:calc(8px + var(--top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));border-color:#ffffff20}
+.fullCard #fullView,.fullCard .dismiss,.lightOptions button{color:white;background:#ffffff18;border:1px solid #ffffff38}
+.previewSheet.fullCard #sheetBody{display:flex;align-items:stretch;padding:0;min-height:0;overflow:auto}
+.lightTable{display:grid;grid-template-rows:minmax(174px,1fr) auto;gap:6px;width:100%;min-height:min-content;
+  background:radial-gradient(ellipse 70% 60% at 50% 41%,color-mix(in srgb,var(--ink-glow) 55%,#19163d),transparent),linear-gradient(180deg,#0d0b24,#181436 58%,#0d0b24)}
+.fullCard .previewArea{margin:0;display:grid;place-items:center;container-type:size;min-height:0;min-width:0;border-radius:0}
+.fullCard .bigCard.tiltControl{--print-height:57vh;--print-height:92cqh;max-width:93%;width:min(93%,calc(var(--print-height)*var(--print-ratio)))}
+.fullCard .tiltPlane{box-shadow:0 14px 40px #0303189e,0 0 32px #efebff22}
+.fullCard.zoomed .previewArea{max-height:none;display:block;overscroll-behavior:contain}
+.fullCard.zoomed .bigCard.tiltControl{width:max(178%,calc(151cqh*var(--print-ratio)));max-width:none}
+.lightTools{margin:0 auto;width:min(100%,625px);text-align:center;padding:0 16px calc(14px + var(--bottom))}
+.lightTools h3{font-size:clamp(1.12rem,3.5vh,1.67rem);line-height:1.13}
+.lightTools p{color:#e4e0ff;line-height:1.3;margin:5px 0}
+.lightTools>p{color:color-mix(in srgb,var(--ink-light) 70%,white);font-weight:600}
+.lightOptions{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:14px 0 10px}
+.lightOptions button{min-height:48px;padding:6px 16px;line-height:1.14}
+.lightOptions button .icon{width:18px;height:18px;color:var(--ink-light)}
+.lightOptions [aria-pressed=true]{color:#111337;background:#c9fcff}
+.lightOptions [aria-pressed=true] .icon{color:inherit}
+.lightTools .tiltHint{color:#e3e1ff;margin:0;justify-content:center;gap:14px}
+.lightTools #motionInstructions{background:white;border-radius:15px;padding:16px;margin:12px 0;max-height:36dvh;overflow:auto}
+.lightTools #motionInstructions p{color:var(--ink);line-height:1.5}
+.fullCard :focus-visible{outline-color:#6ff4ff}
+@media(max-width:460px){
+  .lightOptions{gap:8px;margin:10px auto}
+  .lightOptions button{padding:7px 9px;flex:1 1 auto}
+}
+@media(max-width:375px){.lightOptions .icon{display:none}}
+@media(max-height:550px) and (orientation:landscape){
+  .lightTable{grid-template-columns:1.25fr 1fr;grid-template-rows:minmax(190px,1fr);padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+  .lightTools{align-self:center;max-height:100%;overflow:auto;padding:10px 7px}
+  .lightOptions button{padding:6px 8px}
+  .lightOptions .icon{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .lightTools,.fullCard .previewArea{animation:tableIn .26s var(--ease)}
+  @keyframes tableIn{from{opacity:.12;transform:translateY(5px)}to{opacity:1;transform:none}}
+}

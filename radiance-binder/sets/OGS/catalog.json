@@ -1,0 +1,752 @@
+{
+  "cards": [
+    {
+      "code": "001",
+      "name": "Annie, Fiery",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Fury",
+      "base": true,
+      "booster": false,
+      "id": 653136,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "002",
+      "name": "Firestorm",
+      "type": "Spell",
+      "rarity": "Uncommon",
+      "domain": "Fury",
+      "base": true,
+      "booster": false,
+      "id": 653137,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "003",
+      "name": "Incinerate",
+      "type": "Spell",
+      "rarity": "Common",
+      "domain": "Fury",
+      "base": true,
+      "booster": false,
+      "id": 653138,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "004",
+      "name": "Master Yi, Meditative",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Calm",
+      "base": true,
+      "booster": false,
+      "id": 653139,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "005",
+      "name": "Zephyr Sage",
+      "type": "Unit",
+      "rarity": "Uncommon",
+      "domain": "Calm",
+      "base": true,
+      "booster": false,
+      "id": 653140,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "006",
+      "name": "Lux, Illuminated",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Mind",
+      "base": true,
+      "booster": false,
+      "id": 653141,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "007",
+      "name": "Garen, Rugged",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Body",
+      "base": true,
+      "booster": false,
+      "id": 653142,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "008",
+      "name": "Gentlemen's Duel",
+      "type": "Spell",
+      "rarity": "Common",
+      "domain": "Body",
+      "base": true,
+      "booster": false,
+      "id": 653143,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "009",
+      "name": "Master Yi, Honed",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Body",
+      "base": true,
+      "booster": false,
+      "id": 653144,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "010",
+      "name": "Annie, Stubborn",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Chaos",
+      "base": true,
+      "booster": false,
+      "id": 653145,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "011",
+      "name": "Flash",
+      "type": "Spell",
+      "rarity": "Common",
+      "domain": "Chaos",
+      "base": true,
+      "booster": false,
+      "id": 653146,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "012",
+      "name": "Blast of Power",
+      "type": "Spell",
+      "rarity": "Common",
+      "domain": "Order",
+      "base": true,
+      "booster": false,
+      "id": 653147,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "013",
+      "name": "Garen, Commander",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Order",
+      "base": true,
+      "booster": false,
+      "id": 653148,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "014",
+      "name": "Lux, Crownguard",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Order",
+      "base": true,
+      "booster": false,
+      "id": 653149,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "015",
+      "name": "Recruit the Vanguard",
+      "type": "Spell",
+      "rarity": "Uncommon",
+      "domain": "Order",
+      "base": true,
+      "booster": false,
+      "id": 653150,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "016",
+      "name": "Vanguard Attendant",
+      "type": "Unit",
+      "rarity": "Common",
+      "domain": "Order",
+      "base": true,
+      "booster": false,
+      "id": 653151,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "017",
+      "name": "Annie, Dark Child",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Fury · Chaos",
+      "base": true,
+      "booster": false,
+      "id": 653152,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "018",
+      "name": "Tibbers",
+      "type": "Signature Unit",
+      "rarity": "Epic",
+      "domain": "Fury · Chaos",
+      "base": true,
+      "booster": false,
+      "id": 653153,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "019",
+      "name": "Master Yi, Wuju Bladesman",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Calm · Body",
+      "base": true,
+      "booster": false,
+      "id": 653154,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "020",
+      "name": "Highlander",
+      "type": "Signature Spell",
+      "rarity": "Epic",
+      "domain": "Calm · Body",
+      "base": true,
+      "booster": false,
+      "id": 653155,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "021",
+      "name": "Lux, Lady of Luminosity",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Mind · Order",
+      "base": true,
+      "booster": false,
+      "id": 653156,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "022",
+      "name": "Final Spark",
+      "type": "Signature Spell",
+      "rarity": "Epic",
+      "domain": "Mind · Order",
+      "base": true,
+      "booster": false,
+      "id": 653157,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "023",
+      "name": "Garen, Might of Demacia",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Body · Order",
+      "base": true,
+      "booster": false,
+      "id": 653158,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "024",
+      "name": "Decisive Strike",
+      "type": "Signature Spell",
+      "rarity": "Epic",
+      "domain": "Body · Order",
+      "base": true,
+      "booster": false,
+      "id": 653159,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "001-P",
+      "name": "Annie, Fiery",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Fury",
+      "printedCode": "001",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680296,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "004-P",
+      "name": "Master Yi, Meditative",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Calm",
+      "printedCode": "004",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680323,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "006-P",
+      "name": "Lux, Illuminated",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Mind",
+      "printedCode": "006",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680339,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "007-P",
+      "name": "Garen, Rugged",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Body",
+      "printedCode": "007",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680360,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "009-P",
+      "name": "Master Yi, Honed",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Body",
+      "printedCode": "009",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680376,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "010-P",
+      "name": "Annie, Stubborn",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Chaos",
+      "printedCode": "010",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680416,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "011-P",
+      "name": "Flash",
+      "type": "Spell",
+      "rarity": "Common",
+      "domain": "Chaos",
+      "printedCode": "011",
+      "edition": "Promo",
+      "series": "Local game store promo",
+      "booster": false,
+      "id": 692371,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "013-P",
+      "name": "Garen, Commander",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Order",
+      "printedCode": "013",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680441,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "014-P",
+      "name": "Lux, Crownguard",
+      "type": "Champion Unit",
+      "rarity": "Epic",
+      "domain": "Order",
+      "printedCode": "014",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680439,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "017-P",
+      "name": "Annie, Dark Child",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Fury · Chaos",
+      "printedCode": "017",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680247,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "017-P2",
+      "name": "Annie, Dark Child",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Fury · Chaos",
+      "printedCode": "017",
+      "edition": "Metal",
+      "series": "Metal Legends, Best Of",
+      "booster": false,
+      "id": 669265,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "017-P3",
+      "name": "Annie, Dark Child",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Fury · Chaos",
+      "printedCode": "017",
+      "edition": "Metal",
+      "series": "Metal Legends, Prize Wall",
+      "booster": false,
+      "id": 689178,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "018-P",
+      "name": "Tibbers",
+      "type": "Signature Unit",
+      "rarity": "Epic",
+      "domain": "Fury · Chaos",
+      "printedCode": "018",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680254,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "019-P",
+      "name": "Master Yi, Wuju Bladesman",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Calm · Body",
+      "printedCode": "019",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680257,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "019-P2",
+      "name": "Master Yi, Wuju Bladesman",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Calm · Body",
+      "printedCode": "019",
+      "edition": "Metal",
+      "series": "Metal Legends, Best Of",
+      "booster": false,
+      "id": 669266,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "019-P3",
+      "name": "Master Yi, Wuju Bladesman",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Calm · Body",
+      "printedCode": "019",
+      "edition": "Metal",
+      "series": "Metal Legends, Prize Wall",
+      "booster": false,
+      "id": 689179,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "020-P",
+      "name": "Highlander",
+      "type": "Signature Spell",
+      "rarity": "Epic",
+      "domain": "Calm · Body",
+      "printedCode": "020",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680260,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "021-P",
+      "name": "Lux, Lady of Luminosity",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Mind · Order",
+      "printedCode": "021",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680262,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "021-P2",
+      "name": "Lux, Lady of Luminosity",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Mind · Order",
+      "printedCode": "021",
+      "edition": "Metal",
+      "series": "Metal Legends, Best Of",
+      "booster": false,
+      "id": 669267,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "021-P3",
+      "name": "Lux, Lady of Luminosity",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Mind · Order",
+      "printedCode": "021",
+      "edition": "Metal",
+      "series": "Metal Legends, Prize Wall",
+      "booster": false,
+      "id": 689180,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "022-P",
+      "name": "Final Spark",
+      "type": "Signature Spell",
+      "rarity": "Epic",
+      "domain": "Mind · Order",
+      "printedCode": "022",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680263,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "023-P",
+      "name": "Garen, Might of Demacia",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Body · Order",
+      "printedCode": "023",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680266,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "023-P2",
+      "name": "Garen, Might of Demacia",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Body · Order",
+      "printedCode": "023",
+      "edition": "Metal",
+      "series": "Metal Legends, Best Of",
+      "booster": false,
+      "id": 669268,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "023-P3",
+      "name": "Garen, Might of Demacia",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Body · Order",
+      "printedCode": "023",
+      "edition": "Metal",
+      "series": "Metal Legends, Prize Wall",
+      "booster": false,
+      "id": 689181,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "024-P",
+      "name": "Decisive Strike",
+      "type": "Signature Spell",
+      "rarity": "Epic",
+      "domain": "Body · Order",
+      "printedCode": "024",
+      "edition": "Promo",
+      "series": "Nexus Night, Spiritforged",
+      "booster": false,
+      "id": 680270,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "025",
+      "name": "Annie, Dark Child",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Fury · Chaos",
+      "printedCode": "025",
+      "edition": "Metal",
+      "series": "Metal Legends, overnumbered",
+      "booster": false,
+      "id": null,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "026",
+      "name": "Master Yi, Wuju Bladesman",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Calm · Body",
+      "printedCode": "026",
+      "edition": "Metal",
+      "series": "Metal Legends, overnumbered",
+      "booster": false,
+      "id": null,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "027",
+      "name": "Lux, Lady of Luminosity",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Mind · Order",
+      "printedCode": "027",
+      "edition": "Metal",
+      "series": "Metal Legends, overnumbered",
+      "booster": false,
+      "id": null,
+      "finishes": [
+        "Normal"
+      ]
+    },
+    {
+      "code": "028",
+      "name": "Garen, Might of Demacia",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Body · Order",
+      "printedCode": "028",
+      "edition": "Metal",
+      "series": "Metal Legends, overnumbered",
+      "booster": false,
+      "id": null,
+      "finishes": [
+        "Normal"
+      ]
+    }
+  ],
+  "pairs": []
+}

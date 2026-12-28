@@ -1,0 +1,7 @@
+# Keep the host entry point on loopback. Only the invitation port goes on Wi-Fi.
+services:
+  binder:
+    environment:
+      BINDER_ADDRESS: "${BINDER_ADDRESS:?Set BINDER_ADDRESS to this computer's private Wi-Fi IPv4 address}"
+    ports:
+      - "${BINDER_ADDRESS:?Set BINDER_ADDRESS}:${BINDER_PORT:-4867}:4868"

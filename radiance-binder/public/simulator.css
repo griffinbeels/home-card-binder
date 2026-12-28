@@ -1,0 +1,120 @@
+#simulator{
+  width:min(940px,100%);height:min(94dvh,1050px);max-height:100dvh;max-width:100%;overflow:hidden;
+  background:radial-gradient(ellipse at 30% 50%,#292265,#101134 68%,#100f2c);
+  color:#fff;isolation:isolate;border:1px solid #afadff66;box-shadow:0 20px 140px #05051cc0
+}
+#simulator::backdrop{background:#050524cd}
+#simulator:before,#simulator:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#simulator:before{background:radial-gradient(ellipse at 50% 62%,#a16ff355,transparent 70%),conic-gradient(from -25deg at 9% -18%,transparent 42deg,#7fc8ff1f 47deg,transparent 58deg),conic-gradient(from 1deg at 92% -15%,transparent 183deg,#c46eff35 202deg,transparent 210deg)}
+#simulator:after{background-image:radial-gradient(1.1px 1.1px at 22% 20%,#d6f9ffac 40%,transparent 100%),radial-gradient(1px 1px at 63% 57%,#ffeacda6 40%,transparent 100%),radial-gradient(2px 2px at 80% 44%,#d2b5ff8a 28%,transparent 100%);background-size:91px 81px,221px 229px,194px 261px;mask-image:linear-gradient(transparent 7%,black 35%,black 72%,transparent)}
+.simTop,.dealTop,.simBottom,.modeBar,.simChoices,.dealPrice,.dealTop>div,.recapRow{display:flex;gap:10px;align-items:center;justify-content:center}
+.simTop{justify-content:space-between;padding:16px 23px 13px;background:#171637eb;border-bottom:1px solid #c4b8ff26}
+.simTop>div{flex:1;min-width:0}
+.simTop h2{font-size:1.36rem}
+.simTop span{display:block;margin-top:5px;font-size:.97rem;color:#dddafa}
+.simTop .glass{background:#35345c;width:46px;min-width:46px;min-height:46px;padding:0}
+.simTop [aria-pressed=true]{background:#d8fffd;color:#134a55}
+#simScreen{display:flex;flex:1;flex-direction:column;align-items:stretch;min-height:0;overflow:hidden}
+#simulator button:focus-visible{outline-color:#83fff4}
+.modeBar{margin:16px auto 0;max-width:95%;padding:4px;background:#090a24a6;border:1px solid #d6d3ff38;border-radius:17px;gap:3px}
+.modeBar button{min-height:44px;color:#e8e9ff;font-size:1rem;padding:0 23px;transition:background-color .23s,color .23s}
+.modeBar button[aria-pressed=true]{background:#dfd9ff;color:#2a175b;box-shadow:0 3px 12px #24156355}
+.modeHelp,.simPrompt{color:#efecff;text-align:center;line-height:1.3;max-width:94%;align-self:center}
+.modeHelp{margin:10px 0 0;font-size:1rem}
+.simStage{position:relative;flex:1;min-height:0;isolation:isolate;display:grid;place-items:center;container-type:size}
+.simStage:before{content:"";position:absolute;inset:5% 0;pointer-events:none;background:radial-gradient(ellipse 38% 50% at center,#7974e488,transparent)}
+.simStage.isHit:before{background:radial-gradient(ellipse 36% 70% at center,#ffecbaab,#f279da5c 44%,transparent)}
+.simStage .rbStageLight{mask-image:linear-gradient(transparent,black 15%,black 88%,transparent)}
+.simBottom{flex-direction:column;text-align:center;flex:none;gap:14px;margin:0 auto;width:min(480px,93%);padding-bottom:calc(19px + var(--bottom))}
+.simPrompt{font-size:1.1rem;font-weight:600}
+.simAction,.simSecondary{font-size:1.13rem;min-height:54px;border-radius:16px;font-weight:720;padding:10px 17px;transition:transform .17s var(--ease),filter .17s var(--ease),box-shadow .2s var(--ease)}
+.simAction{width:100%;color:#17133b;background:linear-gradient(105deg,#88ebff,#c5fcff 33%,#ffc9f9 78%,#ffebb2);box-shadow:0 4px 24px #5725dc52,inset 0 -3px 0 #1c137328}
+.simSecondary{background:#352d68;border:1px solid #beb4fd90;color:#fff}
+.simChoices{flex-direction:row;margin-top:12px}
+.simChoices .simAction{flex:1}
+.dealTop{padding:5px 22px 3px;justify-content:space-between}
+.dealTop button{color:#96fff4;min-width:44px}
+.dealTop [data-inspect]{color:#efeaff}
+#simCount{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.boostTag{font-size:.92rem;letter-spacing:.01em;color:#f9d6ff}
+.simTrack{display:flex;width:min(92%,630px);gap:4px;margin:0 auto}
+.simTrack i{height:5px;flex:1;background:#ffffff30;border-radius:4px;transition:background-color .2s,box-shadow .2s}
+.simTrack i.seen{background:#8fb9ff}
+.simTrack i.current{background:#ebffff;box-shadow:0 0 9px #68fffc}
+.simTrack.finale i.current{background:#ffeeb0;box-shadow:0 0 12px #ffc156,0 0 22px #ff6dab}
+.simTrack.finale i.seen:nth-last-child(-n+4){background:#f0aaff}
+.simDeck{
+  width:min(68vw,32vh,385px);width:min(76cqi,63cqb,400px);aspect-ratio:744/1039;position:relative;
+  isolation:isolate;transform-style:preserve-3d;filter:drop-shadow(0 14px 28px #0505208a)
+}
+.deckUnder,.dealCard{position:absolute;inset:0;height:100%;width:100%;border-radius:5%/3.6%;overflow:hidden;min-height:0}
+.deckUnder{background:repeating-conic-gradient(from 5deg,#4d3495 1deg 6deg,#40308c 7deg 12deg);border:2px solid #8876b9;transform:translate(1%,1.1%) rotate(1.6deg)}
+.deckUnder:nth-child(2){transform:translate(1.1%,1.4%) rotate(-2deg);border-color:#aaa7e1}
+.deckUnder:nth-child(3){transform:translate(2%,2%) rotate(2.5deg);z-index:-1}
+.dealCard{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;display:grid;place-items:center;box-shadow:0 4px 17px #07092088;background:#131535}
+.dealCard:active:not(:disabled){filter:none;cursor:grabbing;transform:none}
+.dealCard img,.thumb img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;pointer-events:none}
+.dealCard.wide{background:linear-gradient(137deg,#1f205b,#3f2d7f,#0e1a42);border:2px solid #9696de}
+.dealCard.turn img,.thumb.sideways img{transform:rotate(90deg) scale(.716)}
+.dealCard.foil:after{position:absolute;inset:-45%;content:"";pointer-events:none;background:linear-gradient(122deg,transparent 36%,#a7ffff45 40%,#fff 47%,#ffcef47e 49%,#fcffbd45 51%,transparent 55%);mix-blend-mode:screen;animation:glint .76s ease-in-out both}
+.simStage[data-theme] .dealCard{box-shadow:0 0 3px 2px #fffde8,0 0 19px var(--shine),0 0 40px var(--glow)}
+.simStage[data-theme] .dealCard:after{animation-duration:1.3s;animation-delay:.18s}
+.dealInfo,.simSummary{text-align:center;padding-inline:12px}
+.simTag{color:#ffeab4;font-size:1.04rem;font-weight:670}
+.dealInfo h3,.simSummary h3{font-size:clamp(1.32rem,3vw,2rem);line-height:1.12;margin:4px auto 6px}
+.dealPrice,.simSummary p{font-size:1.04rem;color:#d7dcff;line-height:1.35}
+.dealPrice strong,.recapRow strong{font-size:1.2rem;color:#8dffef}
+.simSummary{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 23px 35px;mask-image:linear-gradient(black 95%,transparent);margin-bottom:12px}
+.simSummary .recapRow{margin:6px auto 20px}
+.recapGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.recapGrid button{min-width:0;display:flex;flex-direction:column;gap:3px;color:#e7eaff;font-size:.98rem}
+.recapGrid button b{font-size:1.07rem;color:white}
+.recapGrid .thumb{display:block;position:relative;width:100%;aspect-ratio:744/1039;overflow:hidden;border-radius:5%;margin-bottom:3px;background:#121535}
+.starPull .thumb{box-shadow:0 0 0 2px #fbe0a9,0 0 18px #f665dc88}
+.recapGrid .starPull b{color:#ffdea8}
+.large .dealTop [data-inspect] span{display:none}
+@media(max-width:365px),(orientation:landscape) and (max-height:500px){
+  .dealTop [data-inspect] span,.large .boostTag{display:none}
+  .dealTop,.dealTop>div{gap:5px}
+}
+@media(max-width:750px){
+  #simulator{width:100%;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;border:0;margin:0}
+  .simTop{padding:calc(10px + var(--top)) 12px 10px 16px;gap:7px}
+  .simTop h2{font-size:1.2rem}
+  .simTop span{font-size:.9rem}
+  .modeBar{margin-top:11px}
+  .modeBar button{padding-inline:15px}
+  .modeHelp{font-size:.97rem;max-width:89%}
+  .simBottom{gap:11px;padding-bottom:calc(13px + var(--bottom))}
+  .simAction,.simSecondary{padding-inline:12px;font-size:1.05rem;min-height:51px}
+  .dealTop{padding:3px 14px}
+  .simPrompt{font-size:1rem}
+  .recapGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 12px}
+  .simSummary{padding:12px 15px 35px}
+}
+@media(max-height:680px){
+  .simTop{padding-block:calc(5px + var(--top)) 5px}
+  .modeBar{margin-top:6px}
+  .modeHelp{font-size:.89rem;margin-top:5px}
+  .dealInfo h3{font-size:1.19rem}
+  .dealPrice,.simTag,.dealPrice strong,.simTop span{font-size:.94rem}
+  .simChoices{margin-top:5px}
+  .simAction,.simSecondary{min-height:46px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #simulator{width:100%;height:100dvh;border-radius:0}
+  .simTop{padding:5px 12px}
+  .simTop>div{display:flex;gap:12px;align-items:center}
+  #simScreen:is([data-screen=deal],[data-screen=wrapper]){display:grid;grid-template-columns:47% 1fr;grid-template-rows:auto auto 1fr auto;align-items:center}
+  #simScreen .simStage{grid-row:1/-1;grid-column:1;height:100%;width:100%}
+  #simScreen .simBottom{grid-column:2;grid-row:4;padding-bottom:12px}
+  .modeBar{grid-row:2;margin-top:20px}
+  .modeHelp{grid-row:3}
+  .dealInfo{grid-column:2;grid-row:3}
+  .simTrack{grid-column:2;grid-row:2}
+  .simPrompt{font-size:.94rem}
+  .simTop h2{font-size:1.1rem}
+  .simAction,.simSecondary{font-size:.95rem;padding:5px 9px}
+}
+@media(prefers-reduced-motion:reduce){.dealCard.foil:after{display:none}}
+@media(hover:hover){.simAction:hover{filter:brightness(1.09);transform:translateY(-2px)}.recapGrid button:hover .thumb{box-shadow:0 0 0 2px #affff4,0 0 16px #66ffef8c}}

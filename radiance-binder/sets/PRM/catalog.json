@@ -1,0 +1,761 @@
+{
+  "cards": [
+    {
+      "code": "ARC-001",
+      "name": "Vi, Destructive",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Fury",
+      "printedCode": "ARC-001",
+      "edition": "China exclusive",
+      "series": "Arcane Box Set, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "ARC-002",
+      "name": "Caitlyn, Patrolling",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Calm",
+      "printedCode": "ARC-002",
+      "edition": "China exclusive",
+      "series": "Arcane Box Set, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "ARC-003",
+      "name": "Heimerdinger, Inventor",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Mind",
+      "printedCode": "ARC-003",
+      "edition": "China exclusive",
+      "series": "Arcane Box Set, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "ARC-004",
+      "name": "Warwick, Hunter",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Body",
+      "printedCode": "ARC-004",
+      "edition": "China exclusive",
+      "series": "Arcane Box Set, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "ARC-005",
+      "name": "Jinx, Rebel",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Chaos",
+      "printedCode": "ARC-005",
+      "edition": "China exclusive",
+      "series": "Arcane Box Set, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "ARC-006",
+      "name": "Viktor, Leader",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Order",
+      "printedCode": "ARC-006",
+      "edition": "China exclusive",
+      "series": "Arcane Box Set, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "FND-196",
+      "name": "Teemo, Scout",
+      "type": "Champion Unit",
+      "rarity": "Rare",
+      "domain": "Chaos",
+      "printedCode": "FND-196",
+      "edition": "China exclusive",
+      "series": "Project K Lunar New Year 2025, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "FND-249",
+      "name": "Volibear, Relentless Storm",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Fury · Body",
+      "printedCode": "FND-249",
+      "edition": "China exclusive",
+      "series": "Project K Rainbow Pack 2024, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "FND-251",
+      "name": "Jinx, Loose Cannon",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Fury · Chaos",
+      "printedCode": "FND-251",
+      "edition": "China exclusive",
+      "series": "Project K Rainbow Pack 2024, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "FND-259",
+      "name": "Yasuo, Unforgiven",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Calm · Chaos",
+      "printedCode": "FND-259",
+      "edition": "China exclusive",
+      "series": "Project K Rainbow Pack 2024, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "FND-265",
+      "name": "Viktor, Herald of the Arcane",
+      "type": "Legend",
+      "rarity": "Rare",
+      "domain": "Mind · Order",
+      "printedCode": "FND-265",
+      "edition": "China exclusive",
+      "series": "Project K Rainbow Pack 2024, Simplified Chinese",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "KDA-001*",
+      "name": "Ahri, Nine-Tailed Fox",
+      "type": "Legend",
+      "rarity": "Signature",
+      "domain": "Calm · Mind",
+      "printedCode": "KDA-001*",
+      "edition": "Promo",
+      "series": "K/DA Couture Collection",
+      "booster": false,
+      "base": true,
+      "id": 732651,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "KDA-002*",
+      "name": "Evelynn, Agony's Embrace",
+      "type": "Legend",
+      "rarity": "Signature",
+      "domain": "Body · Chaos",
+      "printedCode": "KDA-002*",
+      "edition": "Promo",
+      "series": "K/DA Couture Collection",
+      "booster": false,
+      "base": true,
+      "id": 732653,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "KDA-003*",
+      "name": "Kai'Sa, Daughter of the Void",
+      "type": "Legend",
+      "rarity": "Signature",
+      "domain": "Fury · Mind",
+      "printedCode": "KDA-003*",
+      "edition": "Promo",
+      "series": "K/DA Couture Collection",
+      "booster": false,
+      "base": true,
+      "id": 732652,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "KDA-004*",
+      "name": "Akali, Rogue Assassin",
+      "type": "Legend",
+      "rarity": "Signature",
+      "domain": "Fury · Calm",
+      "printedCode": "KDA-004*",
+      "edition": "Promo",
+      "series": "K/DA Couture Collection",
+      "booster": false,
+      "base": true,
+      "id": 732654,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "KDA-005",
+      "name": "Packed Amphitheater",
+      "type": "Battlefield",
+      "rarity": "Showcase",
+      "domain": "Colorless",
+      "wide": true,
+      "printedCode": "KDA-005",
+      "edition": "Promo",
+      "series": "K/DA Couture Collection",
+      "booster": false,
+      "base": true,
+      "id": 732655,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-001",
+      "name": "Lillia, Bashful Bloom",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Calm · Mind",
+      "printedCode": "SGN-001",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": 710874,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-002",
+      "name": "Ivern, Green Father",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Calm · Order",
+      "printedCode": "SGN-002",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": 710875,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-003",
+      "name": "Ultrasoft Poro",
+      "type": "Unit",
+      "rarity": "Showcase",
+      "domain": "Order",
+      "printedCode": "SGN-003",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": 710873,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T01",
+      "name": "Bird",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T01",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T02",
+      "name": "Bird",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T02",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T03",
+      "name": "Brush",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T03",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T04",
+      "name": "Brush",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T04",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T05",
+      "name": "Gold",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T05",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T06",
+      "name": "Gold",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T06",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T07",
+      "name": "Sprite",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T07",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "SGN-T08",
+      "name": "Sprite",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "SGN-T08",
+      "edition": "Promo",
+      "series": "Secret Garden",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1A-001",
+      "name": "Ambessa, The Wolf",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Body",
+      "printedCode": "T1A-001",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Player Bundle",
+      "booster": false,
+      "base": true,
+      "id": 716010,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1A-002",
+      "name": "Xin Zhao, Vigilant",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Order",
+      "printedCode": "T1A-002",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Player Bundle",
+      "booster": false,
+      "base": true,
+      "id": 716015,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1A-003",
+      "name": "Galio, Indefatigable",
+      "type": "Unit",
+      "rarity": "Showcase",
+      "domain": "Order",
+      "printedCode": "T1A-003",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Player Bundle",
+      "booster": false,
+      "base": true,
+      "id": 716020,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1A-004",
+      "name": "Miss Fortune, Buccaneer",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Chaos",
+      "printedCode": "T1A-004",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Player Bundle",
+      "booster": false,
+      "base": true,
+      "id": 716024,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1A-005",
+      "name": "Seraphine, Not Alone",
+      "type": "Champion Unit",
+      "rarity": "Showcase",
+      "domain": "Order",
+      "printedCode": "T1A-005",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Player Bundle",
+      "booster": false,
+      "base": true,
+      "id": 716034,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-001",
+      "name": "Ambessa, The Wolf",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Body",
+      "printedCode": "T1S-001",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition",
+      "booster": false,
+      "base": true,
+      "id": 716012,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-001*",
+      "name": "Ambessa, The Wolf",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Body",
+      "printedCode": "T1S-001*",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition, serial numbered",
+      "booster": false,
+      "base": true,
+      "id": 716013,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-002",
+      "name": "Xin Zhao, Vigilant",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Order",
+      "printedCode": "T1S-002",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition",
+      "booster": false,
+      "base": true,
+      "id": 716016,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-002*",
+      "name": "Xin Zhao, Vigilant",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Order",
+      "printedCode": "T1S-002*",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition, serial numbered",
+      "booster": false,
+      "base": true,
+      "id": 716018,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-003",
+      "name": "Galio, Indefatigable",
+      "type": "Unit",
+      "rarity": "Signature",
+      "domain": "Order",
+      "printedCode": "T1S-003",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition",
+      "booster": false,
+      "base": true,
+      "id": 716021,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-003*",
+      "name": "Galio, Indefatigable",
+      "type": "Unit",
+      "rarity": "Signature",
+      "domain": "Order",
+      "printedCode": "T1S-003*",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition, serial numbered",
+      "booster": false,
+      "base": true,
+      "id": 716022,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-004",
+      "name": "Miss Fortune, Buccaneer",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Chaos",
+      "printedCode": "T1S-004",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition",
+      "booster": false,
+      "base": true,
+      "id": 716026,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-004*",
+      "name": "Miss Fortune, Buccaneer",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Chaos",
+      "printedCode": "T1S-004*",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition, serial numbered",
+      "booster": false,
+      "base": true,
+      "id": 716028,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-005",
+      "name": "Seraphine, Not Alone",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Order",
+      "printedCode": "T1S-005",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition",
+      "booster": false,
+      "base": true,
+      "id": 716035,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "T1S-005*",
+      "name": "Seraphine, Not Alone",
+      "type": "Champion Unit",
+      "rarity": "Signature",
+      "domain": "Order",
+      "printedCode": "T1S-005*",
+      "edition": "Promo",
+      "series": "T1 Worlds Champion Signature Edition, serial numbered",
+      "booster": false,
+      "base": true,
+      "id": 716036,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "W26-001",
+      "name": "Yasuo, Unforgiven",
+      "type": "Legend",
+      "rarity": "Showcase",
+      "domain": "Calm · Chaos",
+      "printedCode": "W26-001",
+      "edition": "Promo",
+      "series": "Worlds Bundle 2026",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "W26-002",
+      "name": "Black Market",
+      "domain": "Colorless",
+      "rarity": "Showcase",
+      "type": "Battlefield",
+      "wide": true,
+      "printedCode": "W26-002",
+      "edition": "Promo",
+      "series": "Worlds Bundle 2026",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "W26-003",
+      "name": "Cosmic Vista",
+      "domain": "Colorless",
+      "rarity": "Showcase",
+      "type": "Battlefield",
+      "wide": true,
+      "printedCode": "W26-003",
+      "edition": "Promo",
+      "series": "Worlds Bundle 2026",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "W26-004",
+      "name": "Hunters' Circle",
+      "domain": "Colorless",
+      "rarity": "Showcase",
+      "type": "Battlefield",
+      "wide": true,
+      "printedCode": "W26-004",
+      "edition": "Promo",
+      "series": "Worlds Bundle 2026",
+      "booster": false,
+      "base": true,
+      "id": null,
+      "finishes": [
+        "Foil"
+      ]
+    },
+    {
+      "code": "BUFF",
+      "name": "Buff",
+      "type": "Token",
+      "rarity": "Token",
+      "domain": "",
+      "printedCode": "BUFF",
+      "edition": "Promo",
+      "series": "Fist Bump",
+      "booster": false,
+      "base": true,
+      "id": 663004,
+      "finishes": [
+        "Foil"
+      ]
+    }
+  ],
+  "pairs": []
+}

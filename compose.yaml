@@ -1,0 +1,17 @@
+services:
+  binder:
+    build: .
+    environment:
+      BINDER_PORT: "${BINDER_PORT:-4867}"
+      BINDER_OFFLINE: "${BINDER_OFFLINE:-0}"
+    ports:
+      - "127.0.0.1:${BINDER_PORT:-4867}:4867"
+    volumes:
+      - binder-data:/app/radiance-binder/data
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  binder-data:

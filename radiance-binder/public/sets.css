@@ -1,0 +1,107 @@
+/* Set selection stays on the current screen until the next catalog is ready. */
+.hero{background:var(--set-night,#171a41)}
+.stage{background:linear-gradient(112deg,#0d122e 2%,var(--set-night,#211853) 37%,var(--set-base,#6643c9) 100%)}
+html:not(.withBanner) .stage:before{
+  background:radial-gradient(ellipse at 65% 46%,color-mix(in srgb,var(--set-gold) 35%,transparent),transparent 49%),
+    repeating-conic-gradient(from 22deg at 70% 113%,color-mix(in srgb,var(--set-light) 20%,transparent) 0deg,transparent 6deg,transparent 9deg,color-mix(in srgb,var(--set-gold) 14%,transparent) 11deg,transparent 18deg)
+}
+.hero:after,#fill{background:linear-gradient(96deg,var(--set-light),#f2e3ff 55%,var(--set-gold))}
+h1{background:none;filter:none;color:white;max-width:100%;padding-right:0}
+#pickSet{justify-content:start;text-align:left;max-width:100%;min-height:46px;gap:.2em;letter-spacing:inherit;text-transform:inherit;font:inherit;line-height:1.04}
+#setName{background:linear-gradient(108deg,#fff 4%,#f4faff 28%,var(--set-light,#acf9ff) 60%,var(--set-gold,#ffc5f0) 98%);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 2px 9px #15102c50);padding-inline:1px .11em;overflow-wrap:normal}
+.setChevron{flex:none;display:grid;place-items:center;width:clamp(34px,.57em,47px);aspect-ratio:1;border-radius:50%;background:#1d1a4aaf;border:1.5px solid #ffffff99;box-shadow:inset 0 1px #ffffff30;transition:background-color .18s var(--ease)}
+.setChevron .icon{width:58%;height:58%;stroke-width:2.6;transition:transform .22s var(--ease)}
+#pickSet:active .setChevron,body:has(dialog.setsSheet[open]) .setChevron{background:#ffffff46}
+body:has(dialog.setsSheet[open]) .setChevron .icon{transform:rotate(-180deg)}
+@media(hover:hover){
+  #pickSet:hover .setChevron{background:#ffffff46}
+  .setRow:hover{border-color:#9f96df;background:#f9f8ff}
+}
+dialog.setsSheet{width:min(96vw,550px)}
+.setsSheet #sheetBody{padding:12px 18px max(20px,var(--bottom))}
+.setsSheet[aria-busy=true] .setList{opacity:.7;cursor:progress}
+.setList{display:grid;gap:6px;transition:opacity .16s var(--ease)}
+.setRow{display:flex;justify-content:flex-start;width:100%;gap:14px;align-items:center;padding:11px 12px;border-radius:17px;border:1.5px solid var(--line);text-align:left}
+.setRow[aria-current=true]{background:#f2f0ff;border-color:#8676df;box-shadow:inset 0 0 0 1px #8676df}
+.setEmblem{width:55px;aspect-ratio:1;flex:none;display:grid;place-items:center;border-radius:14px;background:#111432;overflow:hidden}
+.setEmblem svg{width:79%;height:79%;overflow:visible;filter:drop-shadow(0 1px 4px #02030c99)}
+.setProgress{flex:1;min-width:0;display:grid;gap:.36em}
+.setLine{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.setLine strong{font-size:1.13rem;letter-spacing:-.023em}
+.setFraction{font-size:1rem}
+.setTrack{height:8px;border-radius:12px;background:#dce0ed;overflow:hidden}
+.setTrack span{height:100%;display:block;background:linear-gradient(90deg,#167b88,#007158);border-radius:inherit;transition:width .38s var(--ease)}
+.setSmall{color:var(--muted);font-size:.88rem;font-weight:550}
+.setPct{font-weight:700}
+.currentMark{width:24px;height:24px;display:grid;place-items:center;flex:none;border-radius:50%;color:var(--muted)}
+.currentMark svg{width:18px;height:18px;stroke-width:2.6}
+[aria-current=true] .currentMark{color:white;background:var(--accent)}
+.setHelp{color:var(--muted);margin:14px 6px 0;font-size:1rem}
+.mixed .absent .missingLabel{border-radius:6px;background:#efedfb;padding:1px 5px;font-size:.94em}
+.mixed .baseGap .missingLabel{background:#fff0cc;color:#783c04}
+.dataRow.combined{padding-inline:12px;border-radius:12px;background:#efedff;color:var(--accent)}
+#quickSet{display:none;flex:none;gap:4px;font-size:.93rem;min-width:4.2rem;padding-inline:9px;color:#fff;background:var(--set-night);font-weight:750}
+#quickSet .icon{width:1em;height:1em;stroke-width:2.5}
+.pinned #quickSet{display:inline-flex}
+#gapOptions{margin-bottom:18px;max-width:100%;flex-wrap:wrap}
+#gapOptions button{padding-inline:12px;min-height:44px}
+#gapOptions b{font-size:.86em}
+.mapStates .missingKey b{font-weight:650}
+@media(max-width:540px){
+  #gapOptions button{padding-inline:9px;font-size:.94rem}
+  .pinned .search>.icon{display:none}
+  .pinned #quickSet{font-size:.89rem;padding-inline:7px;min-width:58px}
+}
+@media(max-width:375px){
+  #gapOptions button{padding-inline:6px;font-size:.88rem}
+  .pinned .search{padding-left:8px;gap:0}
+}
+@media(max-width:600px){
+  .mapStates .missingKey b{max-width:60vw}
+}
+[data-set=PRM] .code.variant{font-size:1.04rem;letter-spacing:-.03em}
+[data-set=PRM] .slotTop{flex-wrap:wrap;gap:3px 6px}
+html:not(.withBanner) .brand{gap:10px}
+html:not(.withBanner) .brand span{border-left:none;padding-left:0}
+@media(max-width:950px){
+  [data-set=OGS] h1,[data-set=PRM] h1{font-size:clamp(2rem,6.4vw,3.7rem)}
+  [data-set=SFD] h1{font-size:clamp(2.1rem,8.7vw,3.7rem)}
+}
+@media(max-width:600px){
+  .setsSheet #sheetBody{padding:10px 12px max(18px,var(--bottom))}
+  .setRow{gap:10px;padding:10px;min-height:80px}
+  .setEmblem{width:46px;border-radius:12px}
+  .setLine strong{font-size:1.075rem}
+  .setLine{column-gap:6px}
+  .setFraction{font-size:.97rem}
+  .setSmall{font-size:.86rem}
+  .setTrack{height:7px}
+  .setProgress{gap:.29em}
+  html:not(.withBanner) .brand span{display:inline;font-size:1rem}
+  .large:not(.withBanner) .brand span{display:none}
+  .setHelp{font-size:.95rem}
+}
+@media(max-width:425px){
+  [data-set=OGS] h1,[data-set=PRM] h1{font-size:clamp(1.44rem,6.4vw,1.96rem)}
+  [data-set=SFD] h1{font-size:clamp(1.95rem,9vw,2.35rem)}
+  .setRow{gap:8px;padding:9px 8px}
+  .setEmblem{width:40px}
+  .currentMark{width:21px;height:21px}
+  html:not(.withBanner) .brand span{display:none}
+}
+@media(max-width:359px){
+  .nova{right:-10%;height:36%;top:18%}
+  [data-set=PRM] .nova,[data-set=OGS] .nova,[data-set=SFD] .nova{opacity:.28}
+  .setEmblem{width:34px}
+  .setFraction{font-size:.91rem}
+  .setLine strong{font-size:1rem}
+}
+@media(forced-colors:active){
+  #setName{color:ButtonText}
+  .mapCell[data-collected=false]:before{border:2px dashed ButtonText}
+  .mapCell[data-collected=true]:before{border:3px solid ButtonText}
+  .setTrack span{background:Highlight;forced-color-adjust:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .setChevron,.setChevron .icon,.setList,.setTrack span{transition:none}
+}
