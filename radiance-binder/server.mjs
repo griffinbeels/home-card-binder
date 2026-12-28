@@ -20,8 +20,11 @@ const {address,port,motionPort,wifi,testing,container,local,sameNetwork}=network
 const updates=!testing && process.env.BINDER_OFFLINE!=='1'
 if (testing && !process.env.BINDER_DATA) throw new Error('Set BINDER_DATA to a separate test folder.')
 const publicDir = join(root, 'public')
+// A test binder must never inherit private legacy artwork from this checkout.
+const legacyArtDir = testing ? join(dataDir,'public') : publicDir
+const legacyHeaders = new Set(['riftbound.webp','seraphine.webp'])
 const siteFiles = new Set([
-  'index.html','binder.css','sets.css','app.js','model.js','packs.js','set-art.js','celebrate.js','riftbound.webp','seraphine.webp',
+  'index.html','binder.css','sets.css','app.js','model.js','packs.js','set-art.js','celebrate.js',...legacyHeaders,
   'barlow-extrabold-italic.ttf','barlow-LICENSE.txt','icon.svg','icon.png',
   'tilt.css','themes.css','tear.css','simulator.css',
   'tilt.js','themes.js','print-art.js','tear.js','simulator.js','sound.js','gyro.js','starting-list.js','pack-sound.js',
@@ -63,7 +66,7 @@ for (const {info,catalog,groups} of sets) {
   const dir = setFolder(dataDir,info.code)
   mkdirSync(dir,{recursive:true,mode:0o700})
   const binder = openBinder(catalog,join(dir,'binder.json'))
-  const art = displayArt(catalog,publicDir,dir)
+  const art = displayArt(catalog,legacyArtDir,dir)
   artwork.register(catalog.cards,art.files)
   for (const [path,file] of art.files) artFiles.set(path,file)
   for (const [path,label] of art.labels) labels.set(path,label)
@@ -190,8 +193,8 @@ async function handle(req, res) {
   if (!siteFiles.has(route) && !labels.has(route) && !artFiles.has(route)) return reply(res,404,{error:'File not found.'})
   const label=labels.get(route)
   const downloaded=label && await artwork.read(route,new URLSearchParams(req.url.slice(path.length)).has('focus'))
-  const file=downloaded || artFiles.get(route) || join(publicDir,route)
-  const stat=statSync(file,{throwIfNoEntry:false})
+  const file=label ? downloaded : artFiles.get(route) || join(legacyHeaders.has(route)?legacyArtDir:publicDir,route)
+  const stat=file && statSync(file,{throwIfNoEntry:false})
   if (label && (!downloaded || !stat?.isFile())) {
     res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'private, no-store'})
     return res.end(label)
