@@ -17,16 +17,26 @@ const stored = key => { try { return localStorage.getItem('rad.' + key) } catch 
 function store(key, value) { try { localStorage.setItem('rad.' + key, value) } catch {} }
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const gallery = $('gallery')
+// Native lazy loading can start dozens of requests several screens away.
+// Keep those connections free for taps, live edits and the card being inspected.
+const previews=typeof IntersectionObserver==='function' ? new IntersectionObserver(entries=>{
+  for (const {target,isIntersecting} of entries) {
+    if (!isIntersecting || !target.isConnected) continue
+    previews.unobserve(target)
+    target.src=target.dataset.photo
+  }
+},{rootMargin:'120px 0px'}) : null
 const search = $('searchField')
 const sheet = $('sheet')
 const tabs = [...document.querySelectorAll('[data-filter]')]
 let sets=[],gapScope='base',mapScope=stored('mapScope')==='base'?'base':'all',mapObserver
+let availableArt=new Set()
 let state, catalog, market, stats, connection, shareLink, wifi, cardMap, dialog, online = false
 const compactPhone = matchMedia('(max-width: 480px) and (max-height: 759px)')
 let active = 'all', layout = stored('layout') || (compactPhone.matches?'list':'grid')
 let large = stored('large') === 'true'
 let mapSize = stored('map') || '', odds
-let secureLink, fingerprint, onHost, serverMode, marketUpdates, artCount, clearInspection, currentTilt
+let secureLink, fingerprint, onHost, serverMode, marketUpdates, clearInspection, currentTilt
 const motion=createMotion()
 const simulator=createSimulator($('simulator'),{
   read:()=>({catalog,baseCount:stats.baseCount,owned:state.owned,odds,prices:market.prices}),feedback:mountFeedback,
@@ -119,16 +129,23 @@ function buildSlot(c) {
       <span class="price"></span>
     </div>
     <button type="button" class="preview ${c.wide?'wide':''} ${isTurned(c)?'turn':''}" data-preview="${c.code}" aria-label="Enlarge #${starName(c.code)} ${esc(c.name)}" aria-haspopup="dialog">
-      <img loading="lazy" decoding="async" src="${imageFile(c)}" alt="${esc(c.name)}">
+      <img decoding="async" fetchpriority="low" data-photo="${imageFile(c)}" alt="${esc(c.name)}">
       <span class="zoomHint">${icon('zoom')}</span>
     </button>
     <div class="cardInfo">
       <h3 class="cardName">${esc(c.name)}</h3>
       ${c.edition?`<span class="printNote">${esc(c.series||c.edition)}</span>`:''}
+      ${c.artReference?'<span class="artNote">Reference image</span>':''}
       <div class="metadata">${rarity(c)}${oddsTag(c)}<span class="missingLabel">${isBase(c)?'Missing':'Extra'}</span></div>
       <span class="lookupStatus"></span>
     </div>
     <button class="action" type="button"></button>`
+  const image=node.querySelector('img')
+  if (previews) previews.observe(image)
+  else {
+    image.loading='lazy'
+    image.src=image.dataset.photo
+  }
   return node
 }
 
@@ -255,10 +272,9 @@ function render(previous) {
   const wanted = new Set(shown.map(c=>c.code))
   for (const node of [...gallery.children]) if (!wanted.has(node.dataset.code)) node.remove()
   let cursor = gallery.firstElementChild
-  for (const [index,c] of shown.entries()) {
+  for (const c of shown) {
     if (!slots.has(c.code)) slots.set(c.code,buildSlot(c))
     const node = slots.get(c.code)
-    if (index < 6) node.querySelector('img').loading='eager'
     updateSlot(node,c)
     if (node !== cursor) gallery.insertBefore(node,cursor)
     else cursor = cursor.nextElementSibling
@@ -369,9 +385,18 @@ function openDialog(kind, code, sequence, practice) {
 function cardArt(c) {
   return `<div class="previewArea">
       <button class="bigCard ${c.wide?'wide':''} ${isTurned(c)?'turn':''}" data-zoom aria-label="${dialog.zoom?'Fit':'Zoom in on'} card" aria-pressed="${dialog.zoom}" aria-describedby="tiltHelp" aria-keyshortcuts="Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown">
-        <img src="${imageFile(c)}" alt="${esc(c.name)}">
+        <img fetchpriority="high" src="${imageFile(c)}?focus" alt="${esc(c.name)}">
       </button>
     </div>`
+}
+
+function imageNote(c) {
+  if (!c.artReference) return ''
+  const other=cardMap.get(c.artReference.code)
+  const note=c.artReference.note || (other && printed(c)!==printed(other)
+    ? `The picture shows #${printed(other)}. We don’t have a scan of #${printed(c)}.`
+    : 'The artwork, stamp, language or finish may differ.')
+  return `<p class="artNote">Reference image. ${esc(note)}</p>`
 }
 
 function tiltControls() {
@@ -392,6 +417,7 @@ function inspectionSheet(c,finish) {
       ${cardArt(c)}
       <div class="lightTools">
         <h3>${esc(c.name)}</h3>
+        ${imageNote(c)}
         <p>${esc(theme?.name || c.rarity)} · ${finish==='Foil'?'Foil':'Standard'}${select?' preview only':''}${pull?' · '+practiceValue+(pull.pair?' per pair':''):''}</p>
         <div class="lightOptions">
           ${switchFinish}
@@ -424,6 +450,7 @@ function cardSheet(c) {
     <div class="previewDetails">
       <h3>${esc(c.name)}</h3>
       ${c.edition?`<p class="printNote">${esc([c.edition,c.series].filter(Boolean).join(' · '))}${c.catalogPreview?' · Promo preview':''}</p>`:''}
+      ${imageNote(c)}
       <p class="metadata">${rarity(c)}${oddsTag(c)}</p>
       <p class="cardDomain">${[c.type,c.domain].filter(Boolean).map(esc).join(' · ')}</p>
       ${!c.booster?`<p class="cardDomain">${printSource(c)}</p>`:`<button class="pullInfo" type="button" data-show-odds>${pullRate(c)} ${icon('info')}</button>`}
@@ -505,11 +532,40 @@ function valueSheet() {
       ${market.asOf?`<p>Last price update<br><b>${new Date(market.asOf).toLocaleString()}</b></p>`:''}
       <p><a href="https://help.tcgplayer.com/hc/en-us/articles/213588017-TCGplayer-Market-Price" target="_blank" rel="noreferrer">TCGplayer Market Price</a> via <a href="https://tcgcsv.com/" target="_blank" rel="noreferrer">TCGCSV</a></p>
       <p>This product uses TCGplayer data but is not endorsed or certified by TCGplayer.</p>
-      <p>${artCount?'Card and set art © Riot Games.':'This binder uses illustrated labels. The public download leaves out card scans.'} See the cards in <a href="https://playriftbound.com/en-us/card-gallery/" target="_blank" rel="noreferrer">Riot’s gallery</a>.</p>
+      <p>Card art © Riot Games. See <a href="https://playriftbound.com/en-us/card-gallery/" target="_blank" rel="noreferrer">Riot’s gallery</a> and <a href="https://openrift.app/" target="_blank" rel="noreferrer">OpenRift</a>. A binder label fills in when an image is unavailable.</p>
       <p>Printed numbers and market listings identify each version. Some promo cards share a number. See <a href="https://openrift.app/promos/EN" target="_blank" rel="noreferrer">OpenRift’s promo index</a>. Reflections and foil textures are simulated.</p>
+    </details>
+    <details id="artDetails"><summary>Card images on this computer</summary>
+      <div id="artStatus"><p>Checking saved images…</p></div>
+      <p>Everyone on this binder shares the same images. A reference image shows another print of the card.</p>
     </details>
     ${onHost?'<a class="backup" href="backup-all.json" download="binder-all.json">Back up all sets</a>':''}
   </div>`
+}
+
+async function showArtStatus(panel) {
+  clearTimeout(panel.artTimer)
+  if (!panel.open || !sheet.open || !panel.isConnected || panel.dataset.checking) return
+  panel.dataset.checking='1'
+  const status=panel.querySelector('#artStatus')
+  try {
+    const response=await callAPI('art')
+    if (!response.ok) throw new Error()
+    const {galleryReady,galleryCount,mode,errors,saved,local,storageIssue}=await response.json()
+    const warming=!storageIssue && (mode==='auto' || mode==='gallery') && galleryReady<galleryCount
+    const auto=mode==='gallery'?'This computer saves pictures from Riot’s gallery only.':
+      mode==='visible'?'This computer saves pictures as you browse.':
+      mode==='off'?'Image downloads are off. Saved pictures still work.':
+      'This computer saves the gallery automatically. Extra prints load as you view them.'
+    status.innerHTML=`<p><b>${(saved+local).toLocaleString()} pictures saved across all sets</b></p>
+      ${warming?`<p>Saving gallery images · ${galleryReady} of ${galleryCount}</p>
+      <progress aria-label="Gallery images saved" value="${galleryReady}" max="${galleryCount}"></progress>`:''}
+      <p>${storageIssue?'Saving pictures is paused. Check the host’s free space and art-cache folder, then restart the binder.':auto}</p>
+      ${errors?'<p>Some images could not load. We’ll try again while the binder is open.</p>':''}`
+    if (warming || errors && !storageIssue) panel.artTimer=setTimeout(()=>showArtStatus(panel),3000)
+  } catch {
+    status.textContent='Reconnect to the binder to check saved pictures.'
+  } finally {delete panel.dataset.checking}
 }
 
 function listSheet(body) {
@@ -659,6 +715,7 @@ function refreshDialog() {
     updateSetRows()
   } else if (kind==='setup') listSheet(body)
   else body.innerHTML=kind==='share'?shareSheet():kind==='odds'?oddsSheet(code):valueSheet()
+  $('artDetails')?.addEventListener('toggle',event=>showArtStatus(event.currentTarget))
   for (const key of opened) if ($(key)) $(key).open=true
   body.scrollTop = previousScroll
   if (findFocus) body.querySelector(`[data-${findFocus}="${focus.dataset[findFocus]}"]`)?.focus({preventScroll:true})
@@ -881,13 +938,34 @@ function disconnect() {
   connection?.close()
   connection=null
 }
+function updatePictures(routes) {
+  if (!routes.size) return
+  // A filter can detach a slot while its picture is downloading.
+  const images=new Set(document.images)
+  for (const node of slots.values()) if (!node.isConnected) images.add(node.querySelector('img'))
+  for (const image of images) {
+    const path=image.getAttribute('src')?.split('?')[0]
+    if (routes.has(path)) image.src=path+'?ready'
+  }
+}
 function listen() {
   disconnect()
   const stream=new EventSource(apiURL('live',catalog.code))
   connection=stream
+  stream.addEventListener('art',event=>{
+    if (connection!==stream) return
+    availableArt.add(event.data)
+    updatePictures(new Set([event.data]))
+  })
   stream.onmessage = e=>{
     if (connection!==stream || document.hidden) return
     const data=JSON.parse(e.data)
+    if (data.available) {
+      // A sleeping phone may have missed the one-time notification.
+      const ready=new Set(data.available.map(code=>imageFile(cardMap.get(code))))
+      updatePictures(new Set([...ready].filter(route=>!availableArt.has(route))))
+      availableArt=ready
+    }
     if (!online) syncStatus(true)
     receive(data,Boolean(data.change || data.started || data.other))
   }
@@ -932,6 +1010,7 @@ function selectSet(data) {
   stopCelebration()
   closeToast()
   closeSheet()
+  previews?.disconnect()
   slots.clear()
   scrolls.clear()
   gallery.replaceChildren()
@@ -961,6 +1040,7 @@ function selectSet(data) {
   odds=packModel(catalog)
   $('tryPack').hidden=$('packOdds').hidden=!odds.available
   cardMap=new Map(catalog.cards.map(c=>[c.code,c]))
+  availableArt=new Set((data.art?.available||[]).map(code=>imageFile(cardMap.get(code))))
   state=data.state
   market=data.market
   shareLink=data.link
@@ -970,7 +1050,6 @@ function selectSet(data) {
   onHost=data.local
   serverMode=data.mode
   marketUpdates=data.updates
-  artCount=data.art?.count
   $('loading').hidden=true
   configureFilters()
   syncStatus(true)

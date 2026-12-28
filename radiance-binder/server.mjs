@@ -4,6 +4,7 @@ import { localCertificate } from './wifi-tls.mjs'
 import { randomBytes } from 'node:crypto'
 import { networkConfig, loopback } from './network.mjs'
 import { displayArt } from './labels.mjs'
+import { openArtwork } from './artwork.mjs'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, createReadStream, statSync } from 'node:fs'
 import { join, extname, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -48,12 +49,22 @@ let secureLink, secureQR, fingerprint
 const subscribers = new Map()
 const packet = obj => 'data: ' + JSON.stringify(obj) + '\n\n'
 const artFiles = new Map(), labels = new Map()
+const artwork = openArtwork({
+  directory:join(dataDir,'art-cache'),
+  mode:updates ? process.env.BINDER_ART : 'off',
+  onReady(route) {
+    // A slow image may be visible in another set's celebration. Refresh only
+    // that route, never a collection, a transaction or a whole screen.
+    for (const res of subscribers.keys()) res.write('event: art\ndata: '+route+'\n\n')
+  }
+})
 const books = new Map()
 for (const {info,catalog,groups} of sets) {
   const dir = setFolder(dataDir,info.code)
   mkdirSync(dir,{recursive:true,mode:0o700})
   const binder = openBinder(catalog,join(dir,'binder.json'))
   const art = displayArt(catalog,publicDir,dir)
+  artwork.register(catalog.cards,art.files)
   for (const [path,file] of art.files) artFiles.set(path,file)
   for (const [path,label] of art.labels) labels.set(path,label)
   const market = openMarket(join(dir,'market.json'),catalog,groups,data=>broadcast(info.code,{market:data}))
@@ -138,6 +149,7 @@ async function handle(req, res) {
   }
   if (!['GET','HEAD'].includes(req.method)) return reply(res,405,{error:'Unsupported request.'})
   if (route === 'api/start') {
+    artwork.start()
     if (updates) {
       void market.check()
       // Keep the all-sets total fresh when a collector stays on one set.
@@ -145,9 +157,11 @@ async function handle(req, res) {
         if (book.market!==market && Object.keys(book.binder.state.owned).length) void book.market.check()
       }
     }
+    const available=artwork.available(catalog.cards)
     return reply(res,200,{catalog, sets:progress(), state:binder.state, market:market.data, link, wifi:!!wifi, secureLink, fingerprint,
-      local:here, art, updates, mode:local?'local':container?'container':'auto'})
+      local:here, art:{...art,available,count:art.count+available.length}, updates, mode:local?'local':container?'container':'auto'})
   }
+  if (route === 'api/art') return reply(res,200,artwork.status())
   if (route === 'api/state') return reply(res,200,{setCode:code,sets:progress(),state:binder.state,market:market.data})
   if (route === 'backup-all.json' && here) {
     res.setHeader('Content-Disposition','attachment; filename="binder-all.json"')
@@ -160,7 +174,7 @@ async function handle(req, res) {
   }
   if (route === 'api/live') {
     res.writeHead(200, {'Content-Type':'text/event-stream','Cache-Control':'no-store, no-transform','Connection':'keep-alive'})
-    res.write('retry: 1200\n' + packet({setCode:code,sets:progress(),state:binder.state,market:market.data}))
+    res.write('retry: 1200\n' + packet({setCode:code,sets:progress(),state:binder.state,market:market.data,available:artwork.available(catalog.cards)}))
     subscribers.set(res,code)
     res.on('close', () => subscribers.delete(res))
     return
@@ -175,16 +189,27 @@ async function handle(req, res) {
   }
   if (!siteFiles.has(route) && !labels.has(route) && !artFiles.has(route)) return reply(res,404,{error:'File not found.'})
   const label=labels.get(route)
-  if (label) {
-    res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'private, no-cache'})
+  const downloaded=label && await artwork.read(route,new URLSearchParams(req.url.slice(path.length)).has('focus'))
+  const file=downloaded || artFiles.get(route) || join(publicDir,route)
+  const stat=statSync(file,{throwIfNoEntry:false})
+  if (label && (!downloaded || !stat?.isFile())) {
+    res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'private, no-store'})
     return res.end(label)
   }
-  const file = artFiles.get(route) || join(publicDir, route)
   const type = extname(file)
-  const stat = statSync(file, {throwIfNoEntry:false})
   if (!stat?.isFile()) return reply(res,404,{error:'File not found.'})
-  const cache = ['.webp','.ttf','.png','.mp3'].includes(type) ? 'private, max-age=604800' : 'no-cache'
+  const card=artFiles.has(route) || !!downloaded
+  const cache = card ? 'private, no-cache' : ['.webp','.ttf','.png','.mp3'].includes(type) ? 'private, max-age=604800' : 'no-cache'
+  if (card) {
+    const etag=`"${stat.size}-${stat.mtimeMs}-${stat.ino}"`
+    res.setHeader('ETag',etag)
+    if (req.headers['if-none-match']===etag) {
+      res.writeHead(304,{'Cache-Control':cache})
+      return res.end()
+    }
+  }
   res.writeHead(200,{'Content-Type':contentTypes[type],'Content-Length':stat.size,'Cache-Control':cache})
+  if (req.method==='HEAD') return res.end()
   if (req.method === 'HEAD') return res.end()
   createReadStream(file).on('error',()=>res.destroy()).pipe(res)
 }
@@ -235,9 +260,11 @@ else if (!testing) console.log('Only this computer can connect. See README.md fo
 
 setInterval(() => {
   for (const res of subscribers.keys()) res.write(': heartbeat\n\n')
+  if (subscribers.size) artwork.retry()
   if (updates) for (const code of new Set(subscribers.values())) void books.get(code).market.check()
 }, 15000).unref()
 function stop() {
+  artwork.close()
   for (const res of subscribers.keys()) res.end()
   for (const server of servers) server.close()
 }

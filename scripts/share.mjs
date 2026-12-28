@@ -10,13 +10,14 @@ const root=realpathSync(fileURLToPath(new URL('../',import.meta.url)))
 const files=[
   '.gitignore','.gitattributes','.dockerignore','AGENTS.md','README.md','LICENSE',
   'Open Binder.command','Stop Binder.command','Dockerfile','compose.yaml','compose.wifi.yaml',
-  'package.json','package-lock.json','scripts/share.mjs','scripts/smoke.mjs',
+  'package.json','package-lock.json','scripts/share.mjs','scripts/smoke.mjs','scripts/gallery.mjs',
   'docs/self-hosting.md','docs/checklists.md','docs/prompts.md','docs/sets.png','docs/binder.png','docs/pack.png','docs/pull.png',
   ...[
     '.gitignore','AGENTS.md','README.md','catalog.json','sets.mjs',
+    'artwork.mjs','gallery-images.json','print-images.json','reference-images.json',
     ...['OGN','OGS','SFD','UNL','VEN','PRM'].map(code=>'sets/'+code+'/catalog.json'),
     'collection.mjs','control.mjs','server.mjs','restore.mjs','labels.mjs','network.mjs','market.mjs','wifi-tls.mjs',
-    ...['binder','gyro','odds','start','pack-sound','packs','sets','print-art'].map(name=>'tests/'+name+'.test.mjs'),
+    ...['artwork','binder','gyro','odds','start','pack-sound','packs','sets','print-art'].map(name=>'tests/'+name+'.test.mjs'),
     ...[
       'index.html','icon.svg','icon.png','barlow-LICENSE.txt','barlow-extrabold-italic.ttf',
       'binder.css','sets.css','simulator.css','tear.css','themes.css','tilt.css',

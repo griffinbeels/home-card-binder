@@ -42,7 +42,8 @@ if (command==='start' && !current) {
     cwd:here,detached:true,stdio:['ignore',log,log],
     env:{PATH:process.env.PATH,HOME:process.env.HOME,BINDER_PORT:String(port),BINDER_DATA:data,
       BINDER_ADDRESS:address,BINDER_MOTION_PORT:process.env.BINDER_MOTION_PORT,
-      BINDER_MOTION:process.env.BINDER_MOTION,BINDER_OFFLINE:process.env.BINDER_OFFLINE}
+      BINDER_MOTION:process.env.BINDER_MOTION,BINDER_OFFLINE:process.env.BINDER_OFFLINE,
+      BINDER_ART:process.env.BINDER_ART}
   })
   closeSync(log)
   child.unref()

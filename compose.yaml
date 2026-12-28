@@ -4,6 +4,7 @@ services:
     environment:
       BINDER_PORT: "${BINDER_PORT:-4867}"
       BINDER_OFFLINE: "${BINDER_OFFLINE:-0}"
+      BINDER_ART: "${BINDER_ART:-auto}"
     ports:
       - "127.0.0.1:${BINDER_PORT:-4867}:4867"
     volumes:

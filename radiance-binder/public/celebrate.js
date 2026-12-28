@@ -144,10 +144,10 @@ function reveal({card,q,complete,announce,preview,milestone}) {
   award.innerHTML=`<div class="lightRays"></div>${level>1?'<div class="halo"></div><div class="halo second"></div>':''}
     <div class="awardBody">
       <div class="awardTitle">✦ ${label} ✦</div>
-      <div class="awardCard${isTurned(card)?' rotated':''}"><img src="${imageFile(card)}" alt=""></div>
+      <div class="awardCard${isTurned(card)?' rotated':''}"><img fetchpriority="high" src="${imageFile(card)}?focus" alt=""></div>
       <div class="awardName"></div><div class="awardValue">${preview?q.text:q.cents==null?'Added!':'+'+q.text}</div>
     </div>`
-  award.querySelector('.awardName').textContent='#'+printCode(card).replace('*','★')+' '+card.name
+  award.querySelector('.awardName').textContent='#'+printCode(card).replace('*','★')+' '+card.name+(card.artReference?' · Reference image':'')
   if (milestone) {
     award.querySelector('.awardTitle').textContent='✦ '+milestone.title+' ✦'
     if (milestone.value) award.querySelector('.awardValue').textContent=milestone.value

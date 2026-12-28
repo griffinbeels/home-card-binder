@@ -32,6 +32,27 @@ Spiritforged has four priced token pairs, Unleashed ten, Vendetta five and Radia
 
 The odds estimate the chance of at least one matching print in a fresh English pack. Counts from [Riot’s Origins article](https://playriftbound.com/en-us/news/announcements/collectability-in-riftbound-origins/), [Riot’s Unleashed guide](https://playriftbound.com/en-us/news/announcements/the-unleashed-overview/), [the Radiance overview](https://playriftbound.com/en-us/news/announcements/the-radiance-overview/), [TCGtalk’s sample](https://tcgtalk.com/guides/radiance-riftbound-pull-rates-box-opening) and [a collector’s opening log](https://www.reddit.com/r/riftboundtcg/comments/1vyjcbx/i_opened_many_boxes_of_riftbound_so_you_didnt/) inform the estimates. Open **Next pack → How we estimate the odds** for each sample and assumption. Boosted practice deliberately favors special prints and gaps.
 
+## Card art
+
+The repository stores identifiers for public pictures. The host fetches WebP files separately. All 1,444 English booster prints have direct matches. [Download options and privacy](self-hosting.md#card-images-and-data)
+
+| Checklist | Riot gallery | Additional direct matches | Labeled references |
+| --- | ---: | ---: | ---: |
+| Radiance | 219 | 87 | 52 |
+| Vendetta | 237 | 48 | 62 |
+| Unleashed | 288 | 75 | 53 |
+| Spiritforged | 288 | 78 | 45 |
+| Origins | 352 | 99 | 45 |
+| Proving Grounds | 24 | 29 | 0 |
+| Promos & bundles | 0 | 39 | 8 |
+| Total | 1,408 | 455 | 265 |
+
+The [Riot gallery](https://playriftbound.com/en-us/card-gallery/) uses a [public publishing feed](https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards?locale=en_US&from=0&limit=2500). Each match uses its set and exact public code, including letter and star suffixes. The remaining direct matches use [OpenRift’s public print catalog](https://openrift.app/developers). A print record can share a photo with another size or show a product photo. For example, the oversized Origins 276a, 278a and 293a use the same images as the smaller versions.
+
+For cards without an exact image, the app labels a comparison print. That includes regional stamps, metal or serial versions and some prize cards with different illustrations. The Secret Garden Brush token SGN-T03 uses a Simplified Chinese nonfoil picture. Use the number and edition to identify a card. A comparison image never changes its price or collection status.
+
+These are matches against published records. Individual pictures can change or be unavailable. No approval or art rights are granted by these sources. Review [Riot’s digital tools policy](https://developer.riotgames.com/docs/riftbound) before using them. The gallery feed is separate from the [developer API](https://developer.riotgames.com/apis#riftbound-content-v1/GET_getContent).
+
 ## Credits and terms
 
 - Game names, marks and card material belong to their owners. Read [Riot’s digital tools policy](https://developer.riotgames.com/docs/riftbound) and [fan policy](https://www.riotgames.com/en/legal). The project license gives no right to use game assets.

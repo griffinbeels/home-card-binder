@@ -304,6 +304,9 @@ export function mountTilt(button,card,finish) {
   }
   function prepare() {
     if (disposed || !image.naturalWidth) return
+    // A delayed download can replace a temporary label without closing this view.
+    material?.canvas.remove()
+    material=null
     const ratio=turn?image.naturalHeight/image.naturalWidth:image.naturalWidth/image.naturalHeight
     button.style.setProperty('--print-ratio',ratio)
     const tile=imprint(theme)
@@ -322,8 +325,8 @@ export function mountTilt(button,card,finish) {
       if ((x||y) && !frame) frame=requestAnimationFrame(render)
     }
   }
+  image.addEventListener('load',prepare,{signal:events.signal})
   if (image.complete) prepare()
-  else image.addEventListener('load',prepare,{once:true,signal:events.signal})
 
   on('pointerdown',event=>{
     if (pointer || !event.isPrimary || event.button!==0 || zoomed()) return

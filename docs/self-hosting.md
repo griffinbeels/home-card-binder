@@ -50,7 +50,8 @@ Native Node reads settings from the terminal. Compose can also read a local [`.e
 | `BINDER_ADDRESS` | Automatic in Node, local only in Docker | Pick a private IPv4 address. `127.0.0.1` keeps native Node local. |
 | `BINDER_PORT` | `4867` | Change the host and phone port if another app uses it. Include the new port in the computer link. |
 | `BINDER_DATA` | `radiance-binder/data/` | Native Node only. Use an absolute private folder. Never run two servers on one folder. |
-| `BINDER_OFFLINE` | `0` | Set to `1` to skip outbound price checks. The last saved prices still work. |
+| `BINDER_OFFLINE` | `0` | Set to `1` to skip all art and price downloads. Saved images and prices still work. |
+| `BINDER_ART` | `auto` | `auto` saves gallery images in the background. `visible` loads only images requested by the app. `gallery` downloads only from Riot’s gallery. `off` stops image downloads. [Details](#card-images-and-data) |
 | `BINDER_MOTION` | `1` | Native Node only. Set to `0` to skip local HTTPS for phone tilt. |
 | `BINDER_MOTION_PORT` | `4877` | Native Node only. Use a different port from `BINDER_PORT`. |
 
@@ -117,9 +118,25 @@ Scan the second QR code. Open a card and tap **Phone tilt**. If you see a certif
 
 ## Card images and data
 
-Each entry has its own label. The download leaves out card scans and official marks. There are no automatic artwork requests.
+### Get pictures automatically
 
-If you have permission to use card images, put local WebP files in the data folder. Use the internal `code` field in the matching catalog. The table gives example paths for a native installation.
+Open the app with internet access. You can search, add cards or switch sets right away. The host gives priority to the card you open. All phones share one cache on the host.
+
+1. On first open, the host saves 1,408 pictures from [Riot’s public gallery](https://playriftbound.com/en-us/card-gallery/). Allow about 150 MB for the gallery and several minutes for the first download. Leave the server running. If you stop, open the binder again to continue.
+2. [OpenRift previews](https://openrift.app/developers) for additional prints load as needed. This includes cards near the screen, practice pulls, previews and live celebrations. The binder skips these images during the background download. Open the extra prints you want before going offline.
+3. Tap **Set value → Card images on this computer** for the saved count and download progress. A slow or missing picture shows a binder label. A picture marked **Reference image** shows a different printing or language. The name, number, price and ownership still refer to your chosen slot.
+
+The pictures live in `art-cache/` under the host’s data folder, or the same folder in Docker’s named volume. A collection backup contains no art. Keep your data folder when updating. A new host can fetch the pictures again.
+
+### What goes online
+
+The host requests public image IDs and price groups. Providers can see the host’s public IP address and which images it requests. The app sends no binder link, saved collection, search text or list of missing cards. Browsers get the pictures from the host.
+
+`BINDER_ART=visible` skips the background gallery download. `BINDER_ART=gallery` skips requests to OpenRift. `BINDER_ART=off` keeps saved pictures and allows price checks. `BINDER_OFFLINE=1` takes priority over all three and disables both downloads. These settings apply to the running app. Installing Node packages or building a new Docker image may still need internet access. See [source notes](checklists.md#card-art) and [permissions](#before-sharing-source).
+
+### Use your own scan
+
+Optional local WebP files take priority over every automatic source. If you have permission to use your own images, place them in the data folder. Use the internal `code` field in the matching catalog. The table gives example paths for a native installation.
 
 | Checklist | Catalog under `radiance-binder/` | Example image under `radiance-binder/data/` |
 | --- | --- | --- |
@@ -129,9 +146,11 @@ If you have permission to use card images, put local WebP files in the data fold
 
 Use a lowercase `s` in place of the star for signed cards, such as `168s.webp`. Keep suffixes like `015-P2.webp` so distinct prints stay separate. Files marked `turned` in the catalog and Radiance #184 expect an image rotated a quarter turn counterclockwise. A `wide` image is already horizontal. See [all set codes](checklists.md).
 
-Restart to pick up new files. If you replace an existing image, reload without the browser cache. Other cards keep their labels. Anyone with the invitation can see the images. Keep them out of Git.
+Restart the host and refresh the page. Anyone with the invitation can see the images. Keep them out of Git.
 
-The host requests public price lists from [TCGCSV](https://tcgcsv.com/docs) when you open a set and keeps them in private market files. The first update can take a few seconds. Only group numbers go out. To skip price downloads, set `BINDER_OFFLINE=1` before starting. Cards without saved prices show **No price**. All other features work without internet after installation. Read the [source and usage notes](checklists.md#credits-and-terms) before using third-party data.
+### Prices
+
+The host requests public price lists from [TCGCSV](https://tcgcsv.com/docs) when you open a set and keeps them in private market files. The first update can take a few seconds. Cards without saved prices show **No price**. Read the [source and usage notes](checklists.md#credits-and-terms) before using third-party data.
 
 ## Troubleshooting
 
@@ -142,6 +161,7 @@ The host requests public price lists from [TCGCSV](https://tcgcsv.com/docs) when
 | A phone cannot connect | Scan the current QR. Check that both devices use the same private network. If prompted, allow the app on private networks only. |
 | The phone says Offline | Wake the computer. Check Wi-Fi and tap **Retry**. Edits pause until it reconnects. |
 | No sound | Tap the speaker button. Browser permissions and the phone’s silent settings may affect playback. |
+| Only binder labels appear | Check the host’s internet access and the two download settings. Tap **Set value → Card images on this computer**. If saving is paused, check free space and access to `art-cache/`. Restart the host and refresh the page. |
 | A different collection opens | Check the data folder or Compose project. Keep each copy until you find the right one. |
 | A save will not open | Keep the original. Check a copy of `binder.json.previous` and follow the backup steps. |
 
