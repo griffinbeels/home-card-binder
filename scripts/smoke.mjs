@@ -58,6 +58,13 @@ try {
     assert.equal(start.catalog.cards.length,358)
     assert.equal(start.sets.length,7)
     assert.equal(start.catalog.code,'RAD')
+    const images=await (await read('api/art')).json()
+    assert.equal(images.mode,'off')
+    assert.equal(images.saved,0)
+    assert.equal(images.galleryCount,1408)
+    assert.equal((await read('gallery-images.json')).status,404)
+    assert.equal((await read('print-images.json')).status,404)
+    assert.equal((await read('art-cache/sample.webp')).status,404)
     for (const s of start.sets) {
       assert.equal(s.baseCount,0)
       assert.equal(s.ownedCount,0)

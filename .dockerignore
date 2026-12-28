@@ -6,6 +6,10 @@
 !radiance-binder/
 radiance-binder/**
 !radiance-binder/catalog.json
+!radiance-binder/artwork.mjs
+!radiance-binder/gallery-images.json
+!radiance-binder/print-images.json
+!radiance-binder/reference-images.json
 !radiance-binder/collection.mjs
 !radiance-binder/control.mjs
 !radiance-binder/labels.mjs

@@ -8,6 +8,12 @@ Tap the large set name or the down arrow. The newest sets are first. Each bar sh
 
 Changing sets only affects your screen. Each tab keeps its own set. A fresh visit opens the most recent set on that device. Everyone on the same invitation shares all the cards.
 
+## See card pictures
+
+Start browsing while the host saves the gallery. Tap **Set value → Card images on this computer** to see progress. Extra pictures load as you browse. A label may appear until a picture arrives.
+
+**Reference image** means you’re looking at another print or language. Open the card to check the edition and number before adding it. [Artwork and offline options](../docs/self-hosting.md#card-images-and-data)
+
 ## Start with your cards
 
 Before the first edit in each set, tap **Start with a list**.
@@ -41,7 +47,7 @@ In **Full view**, try **Sweep light** and **Preview pull**. A foil preview leave
 
 <p><img src="../docs/pack.png" width="40%" alt="A sealed practice booster."> <img src="../docs/pull.png" width="40%" alt="A sample special card reveal."></p>
 
-The pictures use sample prices. Tap **Pack simulator** in a booster set. Swipe across the top seam or tap **Open pack**. Swipe or tap through the stack. **Highlights** skips to the next big pull. You can inspect a card and return to the pack.
+The pictures use sample prices and illustrated labels. Tap **Pack simulator** in a booster set. Swipe across the top seam or tap **Open pack**. Swipe or tap through the stack. **Highlights** skips to the next big pull. You can inspect a card and return to the pack.
 
 **Boosted** looks for an open base slot and a special print. **Set odds** uses estimated English pack rates. Tap **Next pack** or the odds on a card to see the assumptions. Proving Grounds and Promos & bundles have no random booster.
 

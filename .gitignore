@@ -36,6 +36,8 @@ market.json.*
 binder-*.json
 backup*.json
 art/
+art-cache/
+*.webp.*.part
 private/
 screenshots/
 playwright-report/
