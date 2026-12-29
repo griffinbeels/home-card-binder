@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { writeJSON } from './collection.mjs'
+import { userAgent } from './network.mjs'
 
 const DAY = 86_400_000
 const ROOT = 'https://tcgcsv.com/'
@@ -21,7 +22,7 @@ function daily(path,read) {
 
 async function request(path) {
   const response = await fetch(ROOT + path, {
-    headers: { 'User-Agent': 'HomeCardBinder/2.0.0' }, signal: AbortSignal.timeout(12000)
+    headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(12000)
   })
   if (!response.ok) throw new Error('Price source unavailable (' + response.status + ')')
   return response

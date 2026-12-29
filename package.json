@@ -1,6 +1,6 @@
 {
   "name": "home-card-binder",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
@@ -9,8 +9,11 @@
   "scripts": {
     "start": "node radiance-binder/server.mjs",
     "start:local": "node radiance-binder/server.mjs --local",
+    "preview": "node radiance-binder/server.mjs --preview",
     "test": "node --test radiance-binder/tests/*.test.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "verify": "npm test && npm run smoke && npm run check:share",
+    "update:docker": "node scripts/share.mjs --write-dockerignore",
     "update:gallery": "node scripts/gallery.mjs",
     "check:share": "node scripts/share.mjs --check",
     "bundle": "node scripts/share.mjs"

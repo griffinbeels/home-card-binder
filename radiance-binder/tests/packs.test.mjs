@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { setPacks } from '../public/packs.js'
+import { sets } from '../sets.mjs'
 
-const catalog = code => ({
-  ...JSON.parse(readFileSync(new URL(`../sets/${code}/catalog.json`, import.meta.url), 'utf8')), code
-})
+const catalog = code => sets.find(({info}) => info.code === code).catalog
 const near = (value, expected, tolerance = 1e-12) =>
   assert.ok(Math.abs(value - expected) < tolerance, `${value} vs ${expected}`)
 const seeded = seed => () => {
@@ -60,8 +58,10 @@ test('paired faces count once, unsigned numbers retain full odds, and special gr
   assert.equal(packs.limit(data.cards[0]), null)
 })
 
-for (const code of ['OGN', 'SFD', 'UNL', 'VEN']) {
-  const data = catalog(code)
+// Radiance has its own pack model and tests in odds.test.mjs.
+for (const {catalog:data} of sets) {
+  if (data.kind !== 'booster' || data.code === 'RAD') continue
+  const {code} = data
   const packs = setPacks(data)
   const cards = data.cards.filter(eligible)
   const base = cards.filter(c => c.base)

@@ -2,6 +2,7 @@
 // save requires an explicit flag and preserves the previous file separately.
 import { copyFileSync, constants, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { validateState, writeJSON } from './collection.mjs'
 import { sets, setFolder } from './sets.mjs'
 import { isBase, pairCode } from './public/model.js'
@@ -41,9 +42,13 @@ if (action!=='--apply') {
     copyFileSync(target,join(dir,saved),constants.COPYFILE_EXCL)
     console.log('Kept the prior '+catalog.name+' save in '+saved+'.')
     let previous
-    try { previous=JSON.parse(readFileSync(target,'utf8')).revision } catch {}
-    if (Number.isSafeInteger(previous) && previous>=0) {
-      state.revision=Math.max(previous,state.revision)+1
+    try { previous=JSON.parse(readFileSync(target,'utf8')) } catch {}
+    // Starting a new host creates a blank save for each set. Restoring an
+    // identical blank save is not a first edit. Keep Start with a list available.
+    if (state.revision===0 && isDeepStrictEqual(previous,state)) continue
+    // Otherwise invalidate every pre-restore edit, even on now-empty slots.
+    if (Number.isSafeInteger(previous?.revision) && previous.revision>=0) {
+      state.revision=Math.max(previous.revision,state.revision)+1
       state.versions=Object.fromEntries([...catalog.cards.map(c=>c.code),...catalog.pairs.map(p=>pairCode(p.id))]
         .map(code=>[code,state.revision]))
     }

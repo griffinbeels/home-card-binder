@@ -1,6 +1,9 @@
 import { networkInterfaces } from 'node:os'
 import { isIPv4 } from 'node:net'
+import pkg from '../package.json' with { type:'json' }
 
+// Identify this project to data providers without sending a private binder URL.
+export const userAgent = 'HomeCardBinder/' + pkg.version + ' (+https://api.github.com/repositories/1514748456)'
 export const loopback='127.0.0.1'
 const privateIP=ip=>isIPv4(ip) && /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(ip)
 const virtual=/^(?:awdl|llw|utun|tun|tap|tailscale|zerotier|zt|wg|br-|bridge|docker|veth|virbr|vethernet|vbox|vmnet|virtualbox|vpn|podman|ham|hyper-v)/i
@@ -15,10 +18,11 @@ function portNumber(value,name) {
 }
 
 export function networkConfig({env=process.env,args=process.argv.slice(2),interfaces=networkInterfaces()}={}) {
-  const testing=args.includes('--test-local')
-  const container=args.includes('--container')
+  const preview=args.includes('--preview')
+  const testing=preview || args.includes('--test-local')
+  const container=!testing && args.includes('--container')
   const local=testing || args.includes('--local')
-  const port=portNumber(env.BINDER_PORT??4867,'BINDER_PORT')
+  const port=portNumber(env.BINDER_PORT??(preview?4870:4867),'BINDER_PORT')
   const motionPort=portNumber(env.BINDER_MOTION_PORT??4877,'BINDER_MOTION_PORT')
   const requested=local?'':env.BINDER_ADDRESS
   if (requested && requested!==loopback && !privateIP(requested)) {
@@ -50,5 +54,5 @@ export function networkConfig({env=process.env,args=process.argv.slice(2),interf
     if (!wifi || !privateIP(ip)) return false
     return ((numeric(address)^numeric(ip)) & numeric(wifi.netmask))===0
   }
-  return {address,port,motionPort,wifi,testing,container,local,sameNetwork}
+  return {address,port,motionPort,wifi,preview,testing,container,local,sameNetwork}
 }

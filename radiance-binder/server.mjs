@@ -3,9 +3,11 @@ import { createServer as createSecureServer } from 'node:https'
 import { localCertificate } from './wifi-tls.mjs'
 import { randomBytes } from 'node:crypto'
 import { networkConfig, loopback } from './network.mjs'
+import { webFiles } from './web-files.mjs'
 import { displayArt } from './labels.mjs'
 import { openArtwork } from './artwork.mjs'
-import { existsSync, mkdirSync, readFileSync, writeFileSync, createReadStream, statSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync, createReadStream, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, extname, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import QRCode from 'qrcode-generator'
@@ -15,21 +17,25 @@ import { quote, summary } from './public/model.js'
 import { sets, setFolder } from './sets.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
-const dataDir = process.env.BINDER_DATA || join(root, 'data')
-const {address,port,motionPort,wifi,testing,container,local,sameNetwork}=networkConfig()
+const {address,port,motionPort,wifi,preview,testing,container,local,sameNetwork}=networkConfig()
+const mode=preview?'preview':local?'local':container?'container':'auto'
 const updates=!testing && process.env.BINDER_OFFLINE!=='1'
-if (testing && !process.env.BINDER_DATA) throw new Error('Set BINDER_DATA to a separate test folder.')
+function dataFolder() {
+  if (preview) {
+    // Only a directory created here may be removed. Ignore any inherited save path.
+    const folder=mkdtempSync(join(tmpdir(),'card-binder-preview-'))
+    process.once('exit',()=>rmSync(folder,{recursive:true,force:true}))
+    return folder
+  }
+  if (testing && !process.env.BINDER_DATA) throw new Error('Set BINDER_DATA to a separate test folder.')
+  return process.env.BINDER_DATA || join(root, 'data')
+}
+const dataDir=dataFolder()
 const publicDir = join(root, 'public')
 // A test binder must never inherit private legacy artwork from this checkout.
 const legacyArtDir = testing ? join(dataDir,'public') : publicDir
 const legacyHeaders = new Set(['riftbound.webp','seraphine.webp'])
-const siteFiles = new Set([
-  'index.html','binder.css','sets.css','app.js','model.js','packs.js','set-art.js','celebrate.js',...legacyHeaders,
-  'barlow-extrabold-italic.ttf','barlow-LICENSE.txt','icon.svg','icon.png',
-  'tilt.css','themes.css','tear.css','simulator.css',
-  'tilt.js','themes.js','print-art.js','tear.js','simulator.js','sound.js','gyro.js','starting-list.js','pack-sound.js',
-  ...['pop','chime','rise','flip0','flip1','flip2','flip3','flip4','shine1','shine2','shine3','shine4','tear0','tear1','tear2','tear3'].map(name=>'audio/'+name+'.mp3')
-])
+const siteFiles = new Set([...webFiles, ...legacyHeaders])
 const contentTypes = {
   '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8','.mp3':'audio/mpeg'
@@ -162,7 +168,7 @@ async function handle(req, res) {
     }
     const available=artwork.available(catalog.cards)
     return reply(res,200,{catalog, sets:progress(), state:binder.state, market:market.data, link, wifi:!!wifi, secureLink, fingerprint,
-      local:here, art:{...art,available,count:art.count+available.length}, updates, mode:local?'local':container?'container':'auto'})
+      local:here, art:{...art,available,count:art.count+available.length}, updates, mode})
   }
   if (route === 'api/art') return reply(res,200,artwork.status())
   if (route === 'api/state') return reply(res,200,{setCode:code,sets:progress(),state:binder.state,market:market.data})
@@ -212,7 +218,6 @@ async function handle(req, res) {
     }
   }
   res.writeHead(200,{'Content-Type':contentTypes[type],'Content-Length':stat.size,'Cache-Control':cache})
-  if (req.method==='HEAD') return res.end()
   if (req.method === 'HEAD') return res.end()
   createReadStream(file).on('error',()=>res.destroy()).pipe(res)
 }
@@ -258,7 +263,8 @@ if (wifi && !container && process.env.BINDER_MOTION!=='0') {
 }
 writeFileSync(join(dataDir,'phone.gif'),qrGIF,{mode:0o600})
 console.log('Card Binder is ready at http://127.0.0.1:' + port + '/')
-if (wifi) console.log('For phones on this Wi-Fi, open Share on the host and scan its QR code.')
+if (preview) console.log('Temporary preview on this computer. Ctrl+C discards these edits. Use npm start to keep a collection.')
+else if (wifi) console.log('For phones on this Wi-Fi, open Share on the host and scan its QR code.')
 else if (!testing) console.log('Only this computer can connect. See README.md for Wi-Fi setup.')
 
 setInterval(() => {

@@ -5,6 +5,7 @@ import gallery from './gallery-images.json' with {type:'json'}
 import printings from './print-images.json' with {type:'json'}
 import references from './reference-images.json' with {type:'json'}
 import { imageFile } from './public/model.js'
+import { userAgent } from './network.mjs'
 
 // The release contains public asset IDs, never files, URLs from a client, or
 // search results. Resolve the full set and print code before contacting a CDN.
@@ -24,8 +25,7 @@ export function pictureFor(set, code) {
 }
 
 const limit = 4 * 1024 * 1024
-// The user agent links to this public project, never the private host.
-const headers = {'User-Agent':'HomeCardBinder/2.1 (+https://api.github.com/repositories/1514748456)',Accept:'image/webp'}
+const headers = {'User-Agent':userAgent,Accept:'image/webp'}
 
 function validHeader(data,size) {
   return size>=32 && size<=limit && data.toString('ascii',0,4)==='RIFF' && data.readUInt32LE(4)+8===size &&

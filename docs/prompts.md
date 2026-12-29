@@ -113,3 +113,7 @@ The request to share the project suggested GPLv3. That license [allows commercia
 ## 21. Real artwork on a fresh install
 
 > Wait, so if someone downloads this from GitHub, they won't see any actual card art? Can we make it so that when they self host, it automatically pulls all the card art for every set so they get the same experience we do? This is CRUCIAL. Need to do this otherwise there's literally no point in sharing this
+
+## 22. Leave the project ready for another collector
+
+> Great. Let's make sure this is all wrapped up and that we cleaned everything up + finished here. I want to make sure the codebase is cleaned up / documented / everything is clear and able to be improved upon or immediately used by someone else if they want this!

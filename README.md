@@ -2,7 +2,9 @@
 
 Open Riftbound packs together, even if you don’t have a physical binder. Search by number, tap **Add**, and everyone with the binder open sees the pull. One computer saves the collection. Each phone can browse a different set on your home Wi-Fi.
 
-**Card art loads automatically for all seven checklists.** Open the binder with internet access the first time. You can start browsing immediately. The host saves pictures for everyone on your Wi-Fi. No image folder to fill by hand.
+**Card art loads automatically for all seven checklists.** Start browsing right away. The first time you open a binder online, the host saves pictures for everyone on your Wi-Fi.
+
+[Start here](#start-it-yourself) · [Connect a phone](docs/self-hosting.md#connect-a-phone) · [Docker](docs/self-hosting.md#docker) · [Update safely](docs/self-hosting.md#update-an-existing-binder) · [Contribute](CONTRIBUTING.md)
 
 <p>
   <img src="docs/binder.png" width="31%" alt="All Cards with a mixture of collected cards and cards ready to add.">
@@ -12,17 +14,19 @@ Open Riftbound packs together, even if you don’t have a physical binder. Searc
 
 *These examples use illustrated labels, sample progress and sample prices. Your collection starts empty. The app loads the actual card pictures on your computer. [How artwork works](docs/self-hosting.md#card-images-and-data)*
 
+## Get the files
+
+On GitHub, choose **Code → Download ZIP**. Unpack the [source archive](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) and open the folder with `package.json`. If you already have cards saved, follow the [update steps](docs/self-hosting.md#update-an-existing-binder) first.
+
 ## Start with a coding assistant
 
-Download the repository, open its folder in your coding assistant, and paste this line.
+Open that folder in your coding assistant and paste this line.
 
 > Read AGENTS.md and start my binder on home Wi-Fi.
 
 ## Start it yourself
 
-The default setup contacts Riot’s public gallery CDN, OpenRift and a price service. Check [permissions](#before-publishing) before using third-party art. For no outbound requests from the running app, [enable offline mode](docs/self-hosting.md#pick-a-network) before you start.
-
-Install [Node.js 24 LTS](https://nodejs.org/en/about/previous-releases). In the folder containing `package.json`, run
+Install [Node.js LTS with npm](https://nodejs.org/en/download/) if needed. We recommend Node.js 24 or 26 LTS. The minimum is 22.12. In the folder with `package.json`, open Terminal or Command Prompt and run
 
 ```sh
 npm ci
@@ -30,12 +34,18 @@ npm start
 ```
 
 1. Open [Card Binder](http://127.0.0.1:4867/) on the computer. Keep it awake and leave the terminal open.
-2. Tap the set name. Pick a set, then add a card or tap **Start with a list**.
-3. Tap **Share** and scan the QR code on each phone. Everyone needs to be on the same trusted Wi-Fi.
+2. Tap the set name. If you already own cards, tap **Start with a list** before adding the first card in that set.
+3. Tap **Share** and scan the QR code on each phone. Everyone needs to be on the same trusted Wi-Fi. Anyone with the invitation on that network can edit the collection.
 
-Anyone on the network with the invitation can edit the collection. Keep the code private. Press **Ctrl+C** to stop. Run `npm start` to come back to the same cards. Use `npm run start:local` for just this computer.
+Press **Ctrl+C** to stop. Next time, run just `npm start` in the same folder. For this computer only, use `npm run start:local`.
 
-[Docker, Mac shortcuts and backups](docs/self-hosting.md) · [Using the binder](radiance-binder/README.md) · [Prompts](docs/prompts.md) · [Card and price sources](docs/checklists.md)
+The running app contacts Riot’s gallery, OpenRift and a price service. Check [permissions](#before-publishing) before using third-party art. To keep the app offline from the first launch, [use offline mode](docs/self-hosting.md#run-without-downloads).
+
+[Using the binder](radiance-binder/README.md) · [Mac shortcuts and backups](docs/self-hosting.md) · [Card and price sources](docs/checklists.md) · [Help](docs/self-hosting.md#troubleshooting)
+
+## Improve the binder
+
+After `npm ci`, run `npm run preview` to try changes with a temporary collection. Run `npm run verify` to check the app and the files you’ll share. The [contributor guide](CONTRIBUTING.md) explains where to change a card, add a set and test two screens together.
 
 ## What’s inside
 
