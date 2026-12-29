@@ -106,6 +106,14 @@ test('one private Wi-Fi listener works on common OS interface names and keeps am
   assert.throws(()=>config(interfaces,{BINDER_PORT:'65536'}))
 })
 
+test('a contributor preview stays offline and on loopback even with Wi-Fi settings',()=>{
+  const host=config({en0:net('192.168.2.8')},{BINDER_ADDRESS:'192.168.2.8'},['--preview'])
+  assert.equal(host.testing,true)
+  assert.equal(host.address,'127.0.0.1')
+  assert.equal(host.port,4870)
+  assert.equal(host.wifi,undefined)
+})
+
 test('container LAN sharing is explicit and separate from its host port',()=>{
   const opts=['--container']
   assert.equal(config({eth0:net('172.17.0.20')},{},opts).wifi,undefined)

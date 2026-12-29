@@ -2,12 +2,12 @@
 
 Run one copy on one computer. Each phone joins that copy. Choose Node.js or Docker. They store cards in different places.
 
-[Phones](#connect-a-phone) · [Docker](#docker) · [Backups](#save-a-backup) · [Phone tilt](#optional-phone-tilt) · [Help](#troubleshooting)
+[Phones](#connect-a-phone) · [Docker](#docker) · [Backups](#save-a-backup) · [Updates](#update-an-existing-binder) · [Offline](#run-without-downloads) · [Phone tilt](#optional-phone-tilt) · [Help](#troubleshooting)
 
 ## Start with Node.js
 
-1. Unpack the ZIP or clone the source. Open Terminal or PowerShell in the top folder containing `package.json`.
-2. Install [Node.js 24 LTS](https://nodejs.org/en/about/previous-releases) with npm. Run [`npm ci`](https://docs.npmjs.com/cli/v11/commands/npm-ci/) to install the locked dependency. You need internet for the first install.
+1. Unpack the ZIP or clone the source. Open Terminal or Command Prompt in the extracted folder containing `package.json`.
+2. Install [Node.js LTS](https://nodejs.org/en/download/) with npm. We recommend 24 or 26 LTS. Check `node --version` for at least 22.12. Run [`npm ci`](https://docs.npmjs.com/cli/v11/commands/npm-ci/) to install the locked dependency. You need internet for the first install.
 3. Run `npm start` and open [the binder](http://127.0.0.1:4867/) on this computer. The first run creates a private `radiance-binder/data/` folder.
 4. Leave the computer awake. Stop the server with **Ctrl+C**. Run `npm start` again to open the same binder later.
 
@@ -55,6 +55,25 @@ Native Node reads settings from the terminal. Compose can also read a local [`.e
 | `BINDER_MOTION` | `1` | Native Node only. Set to `0` to skip local HTTPS for phone tilt. |
 | `BINDER_MOTION_PORT` | `4877` | Native Node only. Use a different port from `BINDER_PORT`. |
 
+## Run without downloads
+
+You can use the binder over Wi-Fi without internet access. First install the dependency with `npm ci`. For a new collection, offline mode shows illustrated labels until you supply pictures or enable downloads. Saved pictures and prices still work.
+
+On macOS or Linux, run
+
+```sh
+BINDER_OFFLINE=1 npm start
+```
+
+On Windows, open Command Prompt and run
+
+```bat
+set BINDER_OFFLINE=1
+npm start
+```
+
+For a normal online start, stop the server, open a new terminal and run `npm start`. The native app reads terminal settings. Only Docker Compose loads a local `.env` file automatically. For Docker, put `BINDER_OFFLINE=1` in that file and use your usual Compose startup command.
+
 ## Docker
 
 Use a current Docker Engine with Docker Compose. Start in the folder with `compose.yaml`. By default, the [host port is on loopback](https://docs.docker.com/engine/network/port-publishing/).
@@ -63,7 +82,7 @@ Use a current Docker Engine with Docker Compose. Start in the folder with `compo
 docker compose up -d --build
 ```
 
-Open [the binder on this computer](http://127.0.0.1:4867/). To check startup, run `docker compose logs --tail 20 binder`.
+Open [the binder on this computer](http://127.0.0.1:4867/). To check the server, run `docker compose logs --tail 20 binder`.
 
 **To add phones**, put a line like `BINDER_ADDRESS=192.168.1.24` in a private `.env` file next to `compose.yaml`. Substitute the actual Wi-Fi address of this computer. Then run
 
@@ -79,9 +98,29 @@ Stop with `docker compose down`. The [named volume](https://docs.docker.com/engi
 
 On the host computer, open **Set value → Back up all sets**. Store `binder-all.json` privately. It contains card finishes, pair choices and recent edits. It leaves out the invite, certificates, images and price cache. The server also keeps the prior edit for each set as `binder.json.previous`. Radiance uses the original data folder. All other sets use `data/sets/<code>/`. The `radiance-binder` folder keeps its original name so earlier saves and invitations still work.
 
-**To update an existing installation**, make a backup first. Stop the server and update the code. Leave `radiance-binder/data/` or your chosen `BINDER_DATA` folder in place. Run `npm ci` and `npm start` in the updated project. Earlier Radiance backups restore only Radiance. A single set’s backup leaves the other sets alone.
+## Update an existing binder
 
-**To move to a new computer**, install the same code there. Transfer only the private backup. Restore it on the new host and scan the new QR code.
+First [save a backup](#save-a-backup). Stop the current server and keep the old files until you see the right counts in the updated app. Avoid editing cards from an old tab during the update.
+
+### If you downloaded a ZIP
+
+1. Unpack the new ZIP in a separate folder. Keep your old folder.
+2. Copy the whole private `radiance-binder/data/` folder from the old copy into `radiance-binder/` in the new one. Do this before starting it. If you use `BINDER_DATA`, point the new copy at that same folder instead. The data folder includes the invitation and saved pictures.
+3. In the new top folder, run `npm ci` and `npm start`. Open the [computer link](http://127.0.0.1:4867/) and compare the set counts. Refresh the phones.
+
+If you have custom scans from an older version in `radiance-binder/public/cards/`, keep them private. You can copy them to [the local art folder](#use-your-own-scan) on the same computer.
+
+### If you cloned the repository
+
+With a clean checkout on `main`, keep the data folder in place. Run [`git pull --ff-only`](https://git-scm.com/docs/git-pull), then `npm ci` and `npm start`. If Git reports local changes or a conflict, keep your work and review the changes first.
+
+### If you use Docker
+
+Keep the same [Compose project name](https://docs.docker.com/compose/how-tos/project-name/) and private `.env` file so you reuse the same volume and network settings. Update the source, then rerun the same [Compose command](#docker) with `--build`. For phone sharing use both Compose files. If the binder opens empty, stop and check the project name before adding cards.
+
+## Restore or move a collection
+
+To move to a new computer, install the project there. Transfer the private JSON backup, restore it on the new host and scan its new QR code. A full backup restores all included checklists. An older Radiance backup restores only Radiance. Each untouched set on a fresh host still offers **Start with a list**.
 
 ### Restore with Node.js
 
@@ -169,5 +208,5 @@ The host requests public price lists from [TCGCSV](https://tcgcsv.com/docs) when
 
 1. Read [Riot’s digital tools policy](https://developer.riotgames.com/docs/riftbound) and [fan project rules](https://www.riotgames.com/en/legal). Obtain the required license or app-specific API approval and integration. Confirm the catalog, art and data are permitted for the intended use. Riot restricts Riftbound assets to those supplied by its API. A fan notice alone does not provide permission.
 2. Keep the [noncommercial license](../LICENSE) with your changes. Check rights to third-party data and media separately. Preserve the [Barlow license](../radiance-binder/public/barlow-LICENSE.txt).
-3. Run `npm test`, `npm run smoke` and `npm run check:share`. Review the staged diff, history and screenshots. The checker looks for unexpected files and common private paths. It cannot verify rights or find every secret.
+3. Follow the [contributor checks](../CONTRIBUTING.md#check-your-changes) and run `npm run verify`. Review the staged diff, history and screenshots. The checker looks for unexpected files and common private paths. It cannot verify rights or find every secret.
 4. Run `npm run bundle` with Git installed. The script creates `dist/home-card-binder.zip` from a fixed list. It leaves your Git index alone. Unpack it into a clean folder to review what you would share. Never upload your working folder, invite, QR codes or TLS files.

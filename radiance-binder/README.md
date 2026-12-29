@@ -16,7 +16,7 @@ Start browsing while the host saves the gallery. Tap **Set value → Card images
 
 ## Start with your cards
 
-Before the first edit in each set, tap **Start with a list**.
+Tap **Start with a list** before your first edit in each set. Once anyone saves a card or a list in that set, the button goes away. Undoing the first edit does not bring it back.
 
 - **Cards I have** adds the numbers you type. Try `1–7, 12`. You can also paste one number per line. Include the suffix for a special print, such as `042a`. Use the full code for a promo.
 - **Cards I need** adds every other base card in that set. In Radiance, entering `1, 2, 3` adds the remaining 164 base cards. Extras stay separate.
@@ -35,7 +35,7 @@ On the **Binder map**, dark filled squares are yours. A light square with a dash
 
 Tap **Add**, or open a card, pick its finish and tap **Add to binder**. Every connected screen sees the reveal. A pull from another set shows its name without moving you. The person who saved it can tap **Undo**. Tap a collected card to change its finish or mark it missing.
 
-Use **Set value** to see prices for one copy of each print and the combined value of all sets. For two-sided tokens, add each face and select **Count** for each physical pair you own. This avoids counting each side as a separate card.
+Use **Set value** to see prices for one copy of each print, the total for all sets, and [backup options](../docs/self-hosting.md#save-a-backup) on the host computer. For two-sided tokens, add each face and select **Count** for each physical pair you own. This avoids counting each side as a separate card.
 
 ## Inspect the finish
 

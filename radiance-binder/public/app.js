@@ -71,7 +71,7 @@ motion.onStatus(message=>{
 
 function syncStatus(isLive) {
   online = isLive
-  $('connectionLabel').textContent = isLive ? 'Synced' : 'Offline'
+  $('connectionLabel').textContent = !isLive ? 'Offline' : serverMode==='preview' ? 'Preview' : 'Synced'
   $('connection').classList.toggle('live',isLive)
   $('alert').hidden = isLive
   $('alertText').textContent = state ? 'Reconnecting. You can browse, but changes are paused.' : 'Keep the binder running and connect to the same Wi-Fi.'
@@ -670,6 +670,9 @@ function secureSetup() {
     ${onHost?'<img src="motion.gif" alt="Secure link for phones after certificate setup" width="260" height="260">':''}`
 }
 function shareSheet() {
+  if (serverMode==='preview') {
+    return '<p class="explain"><strong>This preview stays on this computer.</strong></p><p class="explain">Your preview cards disappear when you stop the server. Run <b>npm start</b> to keep a binder and share it on Wi-Fi.</p>'
+  }
   if (!wifi) {
     const steps = serverMode==='container' ? 'Start Docker with the Wi-Fi settings in the self-hosting guide.' :
       serverMode==='local' ? 'Stop the local server. Run npm start while connected to your home Wi-Fi.' :
@@ -1409,7 +1412,7 @@ function frequency(chance) {
   return (n<10 ? Number(n.toFixed(1)) : Math.round(n)).toLocaleString('en-US')
 }
 function printSource(c) {
-  if (catalog.kind==='starter' && c.base) return 'This card comes in the Proving Grounds box.'
+  if (catalog.kind==='starter' && c.base) return 'This card comes in the '+esc(catalog.name)+' box.'
   if (catalog.kind==='promos') return 'This print comes from a promotion or special collection.'
   return 'This print is not in English boosters.'
 }

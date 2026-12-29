@@ -8,6 +8,9 @@ import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { sets } from '../radiance-binder/sets.mjs'
+import { webFiles } from '../radiance-binder/web-files.mjs'
+import gallery from '../radiance-binder/gallery-images.json' with { type:'json' }
 
 const data=mkdtempSync(join(tmpdir(),'radiance-smoke-'))
 const server=fileURLToPath(new URL('../radiance-binder/server.mjs',import.meta.url))
@@ -21,11 +24,11 @@ async function openPort() {
   return port
 }
 
-async function run(test) {
+async function run(test,mode='--test-local') {
   const port=await openPort()
   const host='http://'+loopback+':'+port
-  const child=spawn(process.execPath,[server,'--test-local'],{
-    env:{BINDER_DATA:data,BINDER_PORT:String(port)},stdio:['ignore','pipe','inherit']
+  const child=spawn(process.execPath,[server,mode],{
+    env:{BINDER_DATA:data,BINDER_PORT:String(port)},stdio:['ignore','pipe','inherit'],windowsHide:true
   })
   const exited=once(child,'exit')
   const timeout=AbortSignal.timeout(10000)
@@ -41,7 +44,7 @@ async function run(test) {
     assert.equal(res.status,302)
     const prefix=res.headers.get('location')
     assert.match(prefix,/^\/[\w-]{16}\/$/)
-    const read=path=>get(prefix+path)
+    const read=(path,init)=>get(prefix+path,init)
     const put=(path,body)=>get(prefix+path,{method:'PUT',headers:{origin:host,'Content-Type':'application/json'},body:JSON.stringify(body)})
     const start=await (await read('api/start')).json()
     assert(!start.updates && !start.wifi && start.local)
@@ -55,14 +58,13 @@ async function run(test) {
 try {
   await run(async({start,read,put})=>{
     assert.equal(start.state.revision,0)
-    assert.equal(start.catalog.cards.length,358)
-    assert.equal(start.sets.length,7)
+    assert.deepEqual(start.sets.map(s=>s.code),sets.map(s=>s.info.code))
     assert.equal(start.catalog.code,'RAD')
     const images=await (await read('api/art')).json()
     assert.equal(images.mode,'off')
     assert.equal(images.local,0)
     assert.equal(images.saved,0)
-    assert.equal(images.galleryCount,1408)
+    assert.equal(images.galleryCount,new Set(Object.values(gallery).flatMap(Object.values)).size)
     assert.equal((await read('gallery-images.json')).status,404)
     assert.equal((await read('print-images.json')).status,404)
     assert.equal((await read('art-cache/sample.webp')).status,404)
@@ -83,7 +85,13 @@ try {
       assert.match(await art.text(),/BINDER LABEL/)
       assert.equal((await read('data/sets/'+s.code+'/binder.json')).status,404)
     }
-    for (const file of ['set-art.js','sets.css','packs.js','print-art.js']) assert.equal((await read(file)).status,200)
+    for (const file of webFiles) {
+      const response=await read(file,{method:'HEAD'})
+      assert.equal(response.status,200,file)
+      assert.ok(Number(response.headers.get('content-length'))>0,file)
+      assert.ok(response.headers.get('content-type'),file)
+    }
+    assert.equal((await read('web-files.mjs')).status,404)
     assert.equal((await read('api/start?set=XXX')).status,400)
     assert.equal((await put('api/card?set=OGN&set=RAD',{code:'001',value:'Normal',expected:0})).status,400)
     assert.equal((await put('api/card?set=unknown',{code:'001',value:'Normal',expected:0})).status,400)
@@ -134,7 +142,7 @@ try {
       assert.deepEqual(backup.collections.RAD,message.state)
       assert.deepEqual(backup.collections.OGN.owned,{'004':'Normal'})
       assert.equal(backup.collections.OGN.setCode,'OGN')
-      assert.equal(Object.keys(backup.collections).length,7)
+      assert.deepEqual(Object.keys(backup.collections).sort(),sets.map(s=>s.info.code).sort())
       assert.equal(backup.schema,2)
       assert.equal((await put('api/card?set=OGN',{...card,value:null,expected:0})).status,409)
       assert.equal((await put('api/start-list?set=OGN',{mode:'have',text:'5'})).status,409)
@@ -146,13 +154,20 @@ try {
       assert.equal((await (await read('api/state')).json()).state.revision,2)
     } finally {await client.cancel()}
   })
+  // Even with BINDER_DATA pointing at the test collection, preview must
+  // start empty. Its changes must not appear on the next normal startup.
+  await run(async({start,put})=>{
+    assert.equal(start.state.revision,0)
+    assert.equal(start.mode,'preview')
+    assert.equal((await put('api/start-list',{mode:'have',text:'10-12'})).status,200)
+  },'--preview')
   await run(async({start,read})=>{
     assert.equal((await (await read('api/state?set=OGN')).json()).state.revision,1)
     assert.equal(start.sets.find(s=>s.code==='SFD').baseCount,12)
     assert.equal(start.state.revision,2)
     assert.deepEqual(Object.keys(start.state.owned),['001','002','003','004'])
   })
-  console.log('Passed all sets, shared progress, concurrent taps, per-set saves, backup and restart.')
+  console.log('Passed all sets, browser files, shared edits, preview isolation, backup and restart.')
 } finally {
   rmSync(data,{recursive:true,force:true})
 }

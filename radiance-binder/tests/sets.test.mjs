@@ -10,6 +10,7 @@ import { emptyMarket, mapMarket, openMarket } from '../market.mjs'
 import { findCards, imageFile, isBase, isTurned, packModel, marketValue, summary } from '../public/model.js'
 import { startingList } from '../public/starting-list.js'
 import { cardLabel } from '../labels.mjs'
+import { setArt } from '../public/set-art.js'
 
 const book=code=>sets.find(book=>book.info.code===code)
 const scratch=t=>{
@@ -17,6 +18,19 @@ const scratch=t=>{
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   return dir
 }
+
+test('every set has a banner and picker badge, and every booster has a wrapper',()=>{
+  for (const {info} of sets) {
+    const modes=['banner','badge']
+    if (info.kind==='booster') modes.push('wrapper')
+    for (const mode of modes) {
+      const svg=setArt(info.code,mode)
+      assert.match(svg,/^<svg\b/)
+      assert.match(svg,/<path d="M[^"]+"/)
+      assert.doesNotMatch(svg,/undefined|NaN/)
+    }
+  }
+})
 
 test('released checklists are newest first, with every main number and no reused product or image',()=>{
   const expected=[
@@ -155,6 +169,40 @@ test('a malformed set stops a full restore before any file changes. A preview is
   writeFileSync(file,JSON.stringify(collections.OGN))
   assert.equal(run('--apply').status,0)
   assert.deepEqual(current()[0],restored[0])
+})
+
+test('a backup keeps first lists available on untouched sets and rejects stale edits on used sets',t=>{
+  const data=scratch(t)
+  const file=join(data,'backup.json')
+  function open(code) {
+    const folder=setFolder(data,code)
+    mkdirSync(folder,{recursive:true})
+    return openBinder(book(code).catalog,join(folder,'binder.json'))
+  }
+  const start={mode:'have',text:'1-2'}
+  const empty=Object.fromEntries(sets.map(({info})=>[info.code,open(info.code).state]))
+  // One set was used on the old computer. Another had an edit only on the new one.
+  const original=openBinder(book('RAD').catalog,join(data,'old-computer.json'))
+  const saved=original.initialize(start).state
+  const current=open('SFD')
+  current.initialize(start)
+  const finish=current.state.owned['001']
+  current.update({code:'001',value:null,expected:1})
+  writeFileSync(file,JSON.stringify({schema:2,collections:{...empty,RAD:saved}}))
+  const restore=spawnSync(process.execPath,[join(import.meta.dirname,'../restore.mjs'),file,'--apply'],
+    {env:{BINDER_DATA:data},encoding:'utf8'})
+  assert.equal(restore.status,0,restore.stderr)
+  const untouched=open('OGN')
+  assert.equal(untouched.state.revision,0)
+  assert.equal(untouched.initialize(start).status,200)
+  assert.equal(open('OGN').initialize(start).status,409)
+  assert.deepEqual(open('RAD').state.owned,saved.owned)
+  assert.equal(open('RAD').initialize(start).status,409)
+  assert.equal(open('RAD').update({code:'001',value:null,expected:0}).status,409)
+  const cleared=open('SFD')
+  assert.deepEqual(cleared.state.owned,{})
+  assert.equal(cleared.initialize(start).status,409)
+  assert.equal(cleared.update({code:'001',value:finish,expected:2}).status,409)
 })
 
 test('a first price download is server-wide, and preserves products without a market quote',async t=>{
