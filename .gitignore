@@ -29,6 +29,22 @@
 *.heic
 *.mobileprovision
 *.jsonl
+# Captures can include an invitation, a real collection or a desktop.
+*.mp4
+*.webm
+*.mov
+*.m4v
+*.mkv
+*.wav
+*.m4a
+*.jpg
+*.jpeg
+*.png
+!/docs/binder.png
+!/docs/sets.png
+!/docs/pack.png
+!/docs/pull.png
+!/radiance-binder/public/icon.png
 *.gif
 .agent/
 market.json
