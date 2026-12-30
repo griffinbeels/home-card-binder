@@ -19,6 +19,12 @@ Open [the preview](http://127.0.0.1:4870/) in two tabs. The status says **Previe
 
 Refresh for browser edits. Restart after changing the server or a catalog. **Ctrl+C deletes the preview collection.** To test a restart with saved data, use a separate [test data folder](radiance-binder/AGENTS.md#testing-restarts).
 
+## Share a screenshot or video
+
+Use the two-tab preview above with invented numbers. Capture only the app. Keep the address bar, **Share** dialog, QR codes, file picker and desktop out of the recording. Record only the app’s sound or mute it.
+
+The [README walkthrough](README.md#see-it-in-action) uses the app’s illustrated labels and sample prices. A normal preview has no price downloads. To check a recording, play it through with sound and review the file details before uploading. An attachment to a public GitHub repository is [public as soon as it uploads](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
+
 ## Where to make a change
 
 No frontend build is needed. File names below are relative to [`radiance-binder/`](radiance-binder/).
@@ -44,7 +50,7 @@ No frontend build is needed. File names below are relative to [`radiance-binder/
 
 ## Check your changes
 
-For a small edit, start with a focused test such as `node --test radiance-binder/tests/sets.test.mjs`. Try the changed flow in the preview at phone and desktop sizes.
+For a small edit, start with a focused test such as `node --test radiance-binder/tests/sets.test.mjs`. Try the changed flow in the preview at phone and desktop sizes. For header changes, add `1–135` to an empty Radiance preview. At phone and tablet widths, tap **AA** and check that each number stays on one line.
 
 - **New browser file** — add its relative path to [`web-files.mjs`](radiance-binder/web-files.mjs). Only list files every visitor may read.
 - **New server file, test or guide** — update [`scripts/share.mjs`](scripts/share.mjs). Catalog paths come from the set registry.

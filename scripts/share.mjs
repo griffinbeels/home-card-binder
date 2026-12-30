@@ -84,8 +84,14 @@ function check() {
     if (name==='docs/prompts.md' && /questionItemId|<environment_context>|role="system"|\.jsonl|codex-clipboard|\.tasks\//i.test(body)) {
       throw new Error('Remove conversation or attachment metadata from '+name)
     }
-    if (/https?:\/\/(?:10\.|127\.|172\.|192\.168\.|localhost:)[^/\s]+\/[\w-]{16}\/|-----BEGIN [A-Z ]*PRIVATE KEY-----|\/Users\/[^/\s]+\//.test(body)) {
+    // An invitation can be pasted without its final slash. Report only the
+    // filename so a failed preflight never copies the match into a public log.
+    const invitation=/https?:\/\/(?:10\.|127\.|172\.|192\.168\.|localhost\b|[\w.-]+\.local\b)[^/\s]*\/[\w-]{16}(?![\w-])/i
+    if (invitation.test(body) || /-----BEGIN [A-Z ]*PRIVATE KEY-----|\/(?:Users|home)\/[^/\s]+\/|https?:\/\/[^/\s]+@/i.test(body)) {
       throw new Error('Check for a private URL, key or home path in '+name)
+    }
+    if (/[\w.%+-]+@(?!users\.noreply\.github\.com\b|example\.(?:com|org|net)\b)[\w.-]+\.[a-z]{2,}\b/i.test(body)) {
+      throw new Error('Review the email address in '+name+' before sharing.')
     }
   }
   if (existsSync(join(root,'.git'))) {
@@ -102,7 +108,7 @@ function check() {
     }
     console.log('Git sees only the expected public paths.')
   }
-  console.log('Verified '+files.length+' source files. Always review the staged diff and screenshots before publishing.')
+  console.log('Verified '+files.length+' source files. Review the staged diff and all media before publishing.')
 }
 
 function bundle() {
